@@ -1,0 +1,175 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 304" width="880" height="304" role="img" aria-labelledby="title desc">
+  <title id="title">Batter Together · Margot &amp; Jo Interactive Digital Cookbook</title>
+  <desc id="desc">From First Whisks to Five Years Old: Growing Up in the Kitchen. An heirloom family digital cookbook blending Taiwanese and Jewish culinary roots with Story Mode, Kitchen Mode, and an optional Apple Home View companion.</desc>
+
+  <style>
+    .bg { fill: #faf6ee; }
+    .band-bg { fill: #f2e9da; }
+    .frame-border { fill: none; stroke: #261e1a; stroke-opacity: 0.14; stroke-width: 1; }
+    .hairline { stroke: #261e1a; stroke-opacity: 0.12; stroke-width: 1; }
+    .draft-line { stroke: #261e1a; stroke-opacity: 0.08; stroke-width: 1; stroke-dasharray: 2 4; }
+
+    .eyebrow {
+      font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+      font-size: 10.5px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      fill: #6b5b51;
+    }
+    .headline {
+      font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Arial, sans-serif;
+      font-size: 29px;
+      font-weight: 400;
+      letter-spacing: -0.022em;
+      fill: #261e1a;
+    }
+    .serif-em {
+      font-family: Georgia, 'Iowan Old Style', 'Palatino Linotype', Palatino, serif;
+      font-style: italic;
+      font-weight: 400;
+      font-size: 31px;
+      letter-spacing: -0.012em;
+      fill: #c84b4b;
+    }
+    .subcopy {
+      font-family: Georgia, 'Iowan Old Style', serif;
+      font-size: 13.5px;
+      fill: #5a4b42;
+    }
+
+    .meta-label {
+      font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+      font-size: 9.5px;
+      font-weight: 500;
+      letter-spacing: 0.11em;
+      fill: #6b5b51;
+    }
+    .meta-value {
+      font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      fill: #261e1a;
+    }
+    .meta-sub {
+      font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+      font-size: 11px;
+      fill: #6b5b51;
+    }
+
+    .orbit-outer {
+      fill: none;
+      stroke: #261e1a;
+      stroke-opacity: 0.16;
+      stroke-width: 1.1;
+      stroke-dasharray: 3 5;
+      animation: slowSpin 32s linear infinite;
+      transform-origin: 736px 118px;
+    }
+    .orbit-mid {
+      fill: none;
+      stroke: #d99432;
+      stroke-opacity: 0.72;
+      stroke-width: 1.3;
+      animation: pulseRing 9s ease-in-out infinite;
+      transform-origin: 736px 118px;
+    }
+    .orbit-inner {
+      fill: #c84b4b;
+      fill-opacity: 0.10;
+      stroke: #c84b4b;
+      stroke-opacity: 0.85;
+      stroke-width: 1.4;
+    }
+    .whisk-art {
+      fill: none;
+      stroke: #261e1a;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      animation: gentleTilt 8s ease-in-out infinite;
+      transform-origin: 736px 118px;
+    }
+
+    @keyframes slowSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes pulseRing {
+      0%, 100% { transform: scale(1); opacity: 0.6; }
+      50% { transform: scale(1.045); opacity: 0.95; }
+    }
+    @keyframes gentleTilt {
+      0%, 100% { transform: rotate(-4deg); }
+      50% { transform: rotate(5deg); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .orbit-outer, .orbit-mid, .whisk-art { animation: none; }
+    }
+  </style>
+
+  <!-- Outer Canvas -->
+  <rect class="bg" x="0" y="0" width="880" height="304" rx="14"/>
+  <!-- Bottom Metadata Band -->
+  <path class="band-bg" d="M 0 222 H 880 V 290 A 14 14 0 0 1 866 304 H 14 A 14 14 0 0 1 0 290 Z"/>
+  <rect class="frame-border" x="0.5" y="0.5" width="879" height="303" rx="13.5"/>
+
+  <!-- Subtle Drafting Lines -->
+  <line class="draft-line" x1="612" y1="0" x2="612" y2="222"/>
+  <line class="hairline" x1="0" y1="222" x2="880" y2="222"/>
+
+  <!-- Heritage Swatch Dots -->
+  <circle cx="44" cy="40" r="3.5" fill="#c84b4b"/>
+  <circle cx="57" cy="40" r="3.5" fill="#d99432"/>
+  <circle cx="70" cy="40" r="3.5" fill="#4e6e58"/>
+  <circle cx="83" cy="40" r="3.5" fill="#3b5b8a"/>
+  <text class="eyebrow" x="98" y="43.5">MARGOT &amp; JO · DIGITAL COOKBOOK · EDITION 001</text>
+
+  <!-- Main Title -->
+  <text class="headline" x="42" y="102">
+    Batter Together, <tspan class="serif-em">growing up in the kitchen.</tspan>
+  </text>
+  <text class="subcopy" x="42" y="138">
+    From first whisks to five years old — 32 family recipes braiding Taiwanese roots,
+  </text>
+  <text class="subcopy" x="42" y="159">
+    Jewish traditions, multi-voice marginalia, and hands-free Kitchen Mode.
+  </text>
+
+  <!-- Right Emblem: Heirloom Whisk + Culinary Heritage Orbits -->
+  <circle class="orbit-outer" cx="736" cy="118" r="68"/>
+  <circle class="orbit-mid" cx="736" cy="118" r="50"/>
+  <circle class="orbit-inner" cx="736" cy="118" r="33"/>
+  <circle cx="792" cy="80" r="4" fill="#4e6e58"/>
+  <circle cx="678" cy="152" r="3.5" fill="#3b5b8a"/>
+  <circle cx="766" cy="176" r="3" fill="#d99432"/>
+
+  <g class="whisk-art" transform="translate(712, 94)">
+    <path d="M12 36L22 26"/>
+    <path d="M9 39c1.5 1.5 4 1.5 5.5 0l3-3-5.5-5.5-3 3c-1.5 1.5-1.5 4 0 5.5Z"/>
+    <path d="M22 26c4-9 10-15 15-15 0 5-6 11-15 15Z"/>
+    <path d="M22 26c6-7 13-12 16-9-3 3-8 10-16 9Z"/>
+    <path d="M22 26c2-8 6-14 11-16-2 5-5 11-11 16Z"/>
+  </g>
+
+  <!-- Bottom 4-Column Spec Band -->
+  <line class="hairline" x1="220" y1="222" x2="220" y2="304"/>
+  <line class="hairline" x1="440" y1="222" x2="440" y2="304"/>
+  <line class="hairline" x1="660" y1="222" x2="660" y2="304"/>
+
+  <text class="meta-label" x="28" y="246">MANUSCRIPT</text>
+  <text class="meta-value" x="28" y="266">7 Chapters · 32 Recipes</text>
+  <text class="meta-sub" x="28" y="284">LaoLao &amp; Bubbee roots</text>
+
+  <text class="meta-label" x="242" y="246">FAMILY VOICES</text>
+  <text class="meta-value" x="242" y="266">25 Handwritten Notes</text>
+  <text class="meta-sub" x="242" y="284">Margot, LaoLao &amp; Bubbee</text>
+
+  <text class="meta-label" x="462" y="246">EXPERIENCE</text>
+  <text class="meta-value" x="462" y="266">Story ↔ Kitchen Mode</text>
+  <text class="meta-sub" x="462" y="284">Wake Lock, Timers, Scaling</text>
+
+  <text class="meta-label" x="682" y="246">COMPANION</text>
+  <text class="meta-value" x="682" y="266">Apple Home View</text>
+  <text class="meta-sub" x="682" y="284">/home smart-kitchen bridge</text>
+</svg>
