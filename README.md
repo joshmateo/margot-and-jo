@@ -145,9 +145,12 @@ Designed for two real-world moments — curled up on the couch reading family me
 
 ```bash
 npm install     # install Next.js 16, React 19, and Tailwind CSS v4 dependencies
+npm run sync    # pull latest edits from the Batter Together Google Doc into cookbook.json
 npm run dev     # start local cookbook at http://localhost:3000 (and /home)
 npm run build   # verify TypeScript and statically prerender all 40 routes
 ```
+
+> **Live Google Doc Sync:** Run `npm run sync:check` to preview changes without writing, or trigger the [`.github/workflows/sync-cookbook.yml`](.github/workflows/sync-cookbook.yml) GitHub Action (with a read-only `GOOGLE_SERVICE_ACCOUNT_JSON` secret) to automatically open a Pull Request whenever the manuscript is edited. Digital-only tweaks in [`src/content/overrides.json`](src/content/overrides.json) are preserved across every sync.
 
 Copy `.env.example` to `.env.local` if connecting the `/home` companion view to a live **Homebridge** or **Home Assistant** bridge.
 

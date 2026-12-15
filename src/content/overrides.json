@@ -1,0 +1,4 @@
+{
+  "_comment": "Optional per-recipe overrides preserved across Google Doc syncs (e.g. custom messLevel, kidLevel, or extra metadata keyed by recipe slug).",
+  "recipes": {}
+}

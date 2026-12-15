@@ -1,0 +1,58 @@
+name: Sync Cookbook from Google Doc
+
+on:
+  workflow_dispatch:
+  schedule:
+    # Run daily at 6:00 AM UTC (10:00 PM PST)
+    - cron: "0 6 * * *"
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Sync Google Doc to src/content/cookbook.json
+        env:
+          COOKBOOK_GOOGLE_DOC_ID: ${{ vars.COOKBOOK_GOOGLE_DOC_ID || '1x2OII3J_J5KnPe7EtlJWFI-iZiAJ0DU0aCpEKi4NuFk' }}
+          GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
+        run: node scripts/sync-cookbook.mjs
+
+      - name: Check for cookbook changes
+        id: diff
+        run: |
+          if git diff --quiet src/content/cookbook.json; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Verify production build
+        if: steps.diff.outputs.changed == 'true'
+        run: |
+          npm ci
+          npm run build
+
+      - name: Open Pull Request with Google Doc updates
+        if: steps.diff.outputs.changed == 'true'
+        uses: peter-evans/create-pull-request@v7
+        with:
+          commit-message: "content: sync Batter Together updates from Google Doc"
+          branch: sync/google-doc-cookbook
+          delete-branch: true
+          title: "Sync Batter Together edits from Google Doc"
+          body: |
+            Automated sync of manuscript edits from the **Batter Together** Google Doc into `src/content/cookbook.json`.
+
+            - Verified `npm run build` passes cleanly
+            - Preserved any digital overrides in `src/content/overrides.json`
