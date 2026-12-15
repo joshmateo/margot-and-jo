@@ -1,44 +1,101 @@
 @import "tailwindcss";
 
 :root {
-  /* Sunlit Heirloom Kitchen Scrapbook Palette */
-  --paper: #faf6ee;
-  --butter: #f2e9da;
-  --butter-strong: #e8dcc8;
-  --ink: #261e1a;
-  --walnut: #6b5b51;
-  --raspberry: #c84b4b;
-  --honey: #d99432;
-  --sage: #4e6e58;
-  --cobalt: #3b5b8a;
-  --cast-iron: #1c1917;
+  /* Batter Together Print-Proof Palette */
+  --porcelain: #ffffff;
+  --sugar-cloud: #fdf8f8;
+  --ink: #231f20;
+  --muted: #6e6570;
+
+  /* Gingham & Pastel Surfaces */
+  --gingham-blue: #d0e8ef;
+  --gingham-blue-soft: #e8f5f9;
+  --gingham-pink: #f7dce1;
+  --gingham-pink-soft: #fceef1;
+
+  /* Medallions, Ribbons & Accents */
+  --blush: #fadfdf;
+  --ribbon-pink: #f3b7bb;
+  --rose: #e67e9d;
+  --rose-ink: #b84768;
+
+  /* Multi-Voice Notes */
+  --robin-egg: #a6d7df;
+  --robin-ink: #1c3d45;
+  --matcha-note: #d8e8dc;
+  --matcha-ink: #284732;
+  --lavender-note: #e6e1f2;
+  --lavender-ink: #3f355c;
+
+  /* Lavender Typography & Borders */
+  --lavender: #b8b0cd;
+  --lavender-deep: #6c618e;
+
+  /* Evening Kitchen Mode */
+  --cast-iron: #1e1d22;
 }
 
 @theme inline {
-  --font-display: var(--font-fraunces), Georgia, serif;
-  --font-story: var(--font-newsreader), var(--font-noto-tc), Georgia, serif;
-  --font-sans: var(--font-jakarta), -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-hand: var(--font-caveat), cursive;
-}
-
-.paper-grain {
-  background-color: var(--paper);
-  background-image: radial-gradient(rgba(38, 30, 26, 0.04) 1px, transparent 0);
-  background-size: 24px 24px;
+  --font-display: var(--font-rye), Georgia, serif;
+  --font-story: var(--font-garamond), var(--font-noto-tc), Georgia, serif;
+  --font-sans: var(--font-quicksand), -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-hand-bold: var(--font-caveat), cursive;
+  --font-hand-body: var(--font-patrick), cursive;
 }
 
 .font-display {
-  font-family: var(--font-fraunces), Georgia, serif;
+  font-family: var(--font-rye), Georgia, serif;
 }
 
 .font-story {
-  font-family: var(--font-newsreader), var(--font-noto-tc), Georgia, serif;
+  font-family: var(--font-garamond), var(--font-noto-tc), Georgia, serif;
 }
 
 .font-hand {
   font-family: var(--font-caveat), cursive;
 }
 
+.font-hand-body {
+  font-family: var(--font-patrick), cursive;
+}
+
 .tabular-nums {
   font-variant-numeric: tabular-nums;
+}
+
+/* Pure CSS Gingham Weaves matching AKW5300 Cover & Chapter Openers */
+.gingham-blue {
+  background-color: #ffffff;
+  background-image:
+    linear-gradient(90deg, rgba(166, 215, 223, 0.36) 50%, transparent 50%),
+    linear-gradient(rgba(166, 215, 223, 0.36) 50%, transparent 50%);
+  background-size: 44px 44px;
+}
+
+.gingham-pink {
+  background-color: #ffffff;
+  background-image:
+    linear-gradient(90deg, rgba(243, 183, 187, 0.34) 50%, transparent 50%),
+    linear-gradient(rgba(243, 183, 187, 0.34) 50%, transparent 50%);
+  background-size: 44px 44px;
+}
+
+/* Delicate Blush Diagonal Lattice for Recipe Prep/Cook/Yield Meta Cards */
+.lattice-blush {
+  background-color: #fffdfd;
+  background-image:
+    repeating-linear-gradient(
+      45deg,
+      rgba(243, 183, 187, 0.22) 0,
+      rgba(243, 183, 187, 0.22) 1px,
+      transparent 1px,
+      transparent 16px
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      rgba(243, 183, 187, 0.22) 0,
+      rgba(243, 183, 187, 0.22) 1px,
+      transparent 1px,
+      transparent 16px
+    );
 }

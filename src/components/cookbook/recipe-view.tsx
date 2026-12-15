@@ -1,10 +1,17 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import type { Chapter, Recipe } from "@/lib/cookbook/types";
 import { formatScaledIngredient, kidLevelLabel } from "@/lib/cookbook";
-import { HeartDoodle, KitchenDoodle } from "./doodles";
+import { HeartDoodle } from "./doodles";
+import {
+  BotanicalSprigSvg,
+  RoseCakeSvg,
+  ScallopedMetaCard,
+  WavyDivider,
+} from "./motifs";
 
 interface ActiveTimer {
   id: string;
@@ -66,7 +73,6 @@ function formatClock(seconds: number): string {
 
 export function RecipeView({
   recipe,
-  chapter,
   prevRecipe,
   nextRecipe,
 }: RecipeViewProps) {
@@ -91,7 +97,6 @@ export function RecipeView({
 
   const storageKey = `batter-together:memories:${recipe.slug}`;
 
-  // Load saved kitchen memories for this recipe
   useEffect(() => {
     try {
       const raw = window.localStorage.getItem(storageKey);
@@ -170,7 +175,10 @@ export function RecipeView({
   );
 
   const groupedIngredients = useMemo(() => {
-    const groups: Array<{ title?: string; items: Array<{ index: number; item: Recipe["ingredients"][number] }> }> = [];
+    const groups: Array<{
+      title?: string;
+      items: Array<{ index: number; item: Recipe["ingredients"][number] }>;
+    }> = [];
     recipe.ingredients.forEach((ing, index) => {
       const last = groups[groups.length - 1];
       if (!last || last.title !== ing.group) {
@@ -269,12 +277,12 @@ export function RecipeView({
   if (kitchenMode) {
     const step = recipe.steps[activeStepIndex] || recipe.steps[0];
     const surface = darkKitchen
-      ? "bg-[#1C1917] text-[#FAF6EE]"
-      : "bg-[#FAF6EE] text-[#261E1A]";
+      ? "bg-[#1E1D22] text-[#FAF7F8]"
+      : "bg-white text-[#231F20]";
     const cardSurface = darkKitchen
-      ? "bg-white/6 border-white/12"
-      : "bg-[#F2E9DA] border-[#261E1A]/12";
-    const muted = darkKitchen ? "text-stone-400" : "text-[#6B5B51]";
+      ? "bg-white/6 border-[#B8B0CD]/25"
+      : "bg-[#FDF8F8] border-[#B8B0CD]/55";
+    const muted = darkKitchen ? "text-[#B8B0CD]" : "text-[#6C618E]";
 
     return (
       <div className={`min-h-screen transition-colors ${surface}`}>
@@ -289,42 +297,41 @@ export function RecipeView({
                   setSpeaking(false);
                   setKitchenMode(false);
                 }}
-                className="rounded-full border border-current/20 px-3.5 py-1.5 text-xs font-semibold transition hover:bg-current/10"
+                className="rounded-full border border-current/25 px-3.5 py-1.5 text-xs font-bold transition hover:bg-current/10"
               >
                 ← Story Mode
               </button>
-              <span className="font-display text-base font-semibold sm:text-lg">
+              <span className="text-sm font-bold tracking-wide uppercase sm:text-base">
                 {recipe.title}
               </span>
             </div>
 
             <div className="flex items-center gap-2">
               {wakeLockActive && (
-                <span className="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-emerald-500/15 px-3 py-1 text-xs font-semibold text-emerald-400">
-                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+                <span className="hidden items-center gap-1.5 rounded-full bg-[#A6D7DF]/20 px-3 py-1 text-xs font-bold text-[#A6D7DF] sm:inline-flex">
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#A6D7DF]" />
                   Screen Awake
                 </span>
               )}
               <button
                 type="button"
                 onClick={() => setDarkKitchen((d) => !d)}
-                className="rounded-full border border-current/20 px-3 py-1.5 text-xs font-semibold transition hover:bg-current/10"
+                className="rounded-full border border-current/25 px-3 py-1.5 text-xs font-bold transition hover:bg-current/10"
               >
-                {darkKitchen ? "Light Paper" : "Cast Iron Dark"}
+                {darkKitchen ? "Porcelain Light" : "Cast Iron Dark"}
               </button>
               <Link
                 href="/home"
-                className="rounded-full border border-current/20 px-3 py-1.5 text-xs font-semibold transition hover:bg-current/10"
+                className="rounded-full border border-current/25 px-3 py-1.5 text-xs font-bold transition hover:bg-current/10"
               >
                 Home Lights
               </Link>
             </div>
           </div>
 
-          {/* Progress Bar */}
           <div className="h-1 w-full bg-current/10">
             <div
-              className="h-full bg-[var(--honey)] transition-all duration-300"
+              className="h-full bg-[#F3B7BB] transition-all duration-300"
               style={{
                 width: `${((activeStepIndex + 1) / Math.max(recipe.steps.length, 1)) * 100}%`,
               }}
@@ -335,17 +342,17 @@ export function RecipeView({
         {/* Active Step Focus */}
         <div className="mx-auto max-w-4xl px-5 py-8 sm:py-12">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <span className={`text-xs font-bold uppercase tracking-widest ${muted}`}>
+            <span className={`font-display text-sm tracking-widest uppercase ${muted}`}>
               Step {activeStepIndex + 1} of {recipe.steps.length}
             </span>
             <div className="flex flex-wrap items-center gap-2">
               {step?.kidJob && (
-                <span className="rounded-full bg-[#D99432]/20 px-3.5 py-1 text-xs font-bold text-[#E7A846]">
+                <span className="rounded-full bg-[#A6D7DF] px-3.5 py-1 text-xs font-bold text-[#1C3D45]">
                   Margot’s Job: {step.kidJob}
                 </span>
               )}
               {step?.adultSafety && (
-                <span className="rounded-full bg-[#C84B4B]/20 px-3.5 py-1 text-xs font-bold text-[#E66C6C]">
+                <span className="rounded-full bg-[#F3B7BB] px-3.5 py-1 text-xs font-bold text-[#6E1F34]">
                   Adult Heat / Oven Check
                 </span>
               )}
@@ -353,18 +360,17 @@ export function RecipeView({
           </div>
 
           <div className={`mt-5 rounded-[2rem] border p-6 sm:p-10 ${cardSurface}`}>
-            <p className="text-xl leading-relaxed font-medium sm:text-2xl sm:leading-10">
+            <p className="font-story text-2xl leading-relaxed sm:text-3xl sm:leading-[1.55]">
               {step?.text}
             </p>
 
-            {/* Sensory Cue & Timer Controls */}
             <div className="mt-8 flex flex-wrap items-center gap-3">
               {step?.sensoryCue && (
-                <div className="rounded-2xl border border-[#3B5B8A]/30 bg-[#3B5B8A]/15 px-4 py-2.5 text-sm">
-                  <span className="font-hand mr-2 text-lg text-[#7FA6DE]">
+                <div className="rounded-2xl border border-[#B8B0CD]/40 bg-[#E6E1F2]/20 px-4 py-2.5 text-sm">
+                  <span className="font-hand mr-2 text-lg text-[#B8B0CD]">
                     Bubbee’s Look Cue:
                   </span>
-                  <span className="font-medium capitalize">
+                  <span className="font-semibold capitalize">
                     {step.sensoryCue}
                   </span>
                 </div>
@@ -380,7 +386,7 @@ export function RecipeView({
                       step.lockTimer,
                     )
                   }
-                  className="inline-flex items-center gap-2 rounded-full bg-[var(--honey)] px-5 py-2.5 text-sm font-bold text-[#261E1A] shadow-sm transition hover:brightness-110 active:scale-95"
+                  className="inline-flex items-center gap-2 rounded-full bg-[#A6D7DF] px-5 py-2.5 text-sm font-bold text-[#1C3D45] shadow-sm transition hover:brightness-105 active:scale-95"
                 >
                   {step.lockTimer ? "Start Locked Timer:" : "Start Timer:"}{" "}
                   {step.timerLabel || `${step.timerMinutes} min`}
@@ -390,14 +396,13 @@ export function RecipeView({
               <button
                 type="button"
                 onClick={() => step && speakStep(step.text)}
-                className="rounded-full border border-current/20 px-4 py-2.5 text-sm font-semibold transition hover:bg-current/10"
+                className="rounded-full border border-current/25 px-4 py-2.5 text-sm font-bold transition hover:bg-current/10"
               >
                 {speaking ? "Stop Reading" : "Read Step Aloud"}
               </button>
             </div>
           </div>
 
-          {/* Step Navigation */}
           <div className="mt-6 flex items-center justify-between gap-4">
             <button
               type="button"
@@ -407,7 +412,7 @@ export function RecipeView({
                 setSpeaking(false);
                 setActiveStepIndex((i) => Math.max(0, i - 1));
               }}
-              className="rounded-full border border-current/20 px-6 py-3.5 text-sm font-bold transition hover:bg-current/10 disabled:opacity-35"
+              className="rounded-full border border-current/25 px-6 py-3.5 text-sm font-bold transition hover:bg-current/10 disabled:opacity-35"
             >
               ← Previous Step
             </button>
@@ -424,7 +429,7 @@ export function RecipeView({
                   }));
                   setActiveStepIndex((i) => i + 1);
                 }}
-                className="rounded-full bg-[var(--raspberry)] px-7 py-3.5 text-sm font-bold text-[#FAF6EE] shadow-md transition hover:bg-[#B23E3E] active:scale-95"
+                className="rounded-full bg-[#E67E9D] px-7 py-3.5 text-sm font-bold text-white shadow-md transition hover:brightness-95 active:scale-95"
               >
                 Done · Next Step →
               </button>
@@ -432,7 +437,7 @@ export function RecipeView({
               <button
                 type="button"
                 onClick={handleCompleteRecipe}
-                className="rounded-full bg-[var(--sage)] px-7 py-3.5 text-sm font-bold text-[#FAF6EE] shadow-md transition hover:brightness-110 active:scale-95"
+                className="rounded-full bg-[#A6D7DF] px-7 py-3.5 text-sm font-bold text-[#1C3D45] shadow-md transition hover:brightness-105 active:scale-95"
               >
                 We Made It! Celebrate
               </button>
@@ -440,29 +445,27 @@ export function RecipeView({
           </div>
 
           {celebrating && (
-            <div className="mt-8 rounded-3xl border border-[#D99432]/40 bg-[#D99432]/15 p-6 text-center">
-              <p className="font-hand text-3xl text-[#E7A846]">
+            <div className="mt-8 rounded-3xl border border-[#F3B7BB]/50 bg-[#FADFDF]/15 p-6 text-center">
+              <p className="font-hand text-3xl text-[#F3B7BB]">
                 Chef Margot &amp; Family Did It!
               </p>
-              <p className="font-story mt-2 text-base opacity-90">
-                Secret ingredient L-O-V-E added. Snap a photo or jot down a quick
-                kitchen memory back in Story Mode.
+              <p className="font-story mt-2 text-lg opacity-90">
+                Secret ingredient L-O-V-E added. Jot down a quick kitchen memory
+                back in Story Mode.
               </p>
             </div>
           )}
 
           {/* Quick Reference Ingredients Drawer */}
           <details className={`mt-10 rounded-3xl border p-5 ${cardSurface}`}>
-            <summary className="cursor-pointer font-display text-lg font-semibold">
+            <summary className="cursor-pointer text-base font-bold tracking-wide uppercase">
               Ingredients Reference ({recipe.ingredients.length}) ·{" "}
-              <span className="font-sans text-xs font-semibold opacity-75">
-                {scale}× Batch
-              </span>
+              <span className="text-xs opacity-75">{scale}× Batch</span>
             </summary>
             <ul className="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-2">
               {recipe.ingredients.map((ing, idx) => (
                 <li key={idx}>
-                  <label className="flex cursor-pointer items-start gap-2.5 text-sm">
+                  <label className="flex cursor-pointer items-start gap-2.5 text-sm font-medium">
                     <input
                       type="checkbox"
                       checked={Boolean(checkedIngredients[idx])}
@@ -472,7 +475,7 @@ export function RecipeView({
                           [idx]: !prev[idx],
                         }))
                       }
-                      className="mt-1 h-4 w-4 accent-[var(--honey)]"
+                      className="mt-1 h-4 w-4 accent-[#E67E9D]"
                     />
                     <span
                       className={
@@ -500,48 +503,54 @@ export function RecipeView({
     );
   }
 
-  // Story Mode (Default Editorial View)
+  // Story Mode — Authentic Print-Proof Page Layout (Matching text-p012.png & text-p016.png)
+  const isPinkChapter = recipe.chapterNumber % 2 === 1;
+
   return (
-    <div className="paper-grain pb-28">
-      <div className="mx-auto max-w-5xl px-5 pt-8 sm:px-8 sm:pt-12">
-        {/* Breadcrumb & Mode Toggle */}
-        <div className="flex flex-wrap items-center justify-between gap-4">
-          <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-[var(--walnut)]">
-            <Link href="/" className="hover:text-[var(--raspberry)]">
-              Batter Together
+    <div className="bg-[var(--porcelain)] pb-28">
+      {/* Subtle Top Gingham Strip matching the Chapter Opener */}
+      <div
+        className={`${
+          isPinkChapter ? "gingham-pink" : "gingham-blue"
+        } border-b border-[var(--lavender)]/35`}
+      >
+        <div className="mx-auto flex max-w-4xl flex-wrap items-center justify-between gap-3 px-5 py-3.5 sm:px-8">
+          <div className="flex items-center gap-2 rounded-full bg-white/90 px-3.5 py-1 text-xs font-bold tracking-wider text-[var(--lavender-deep)] uppercase backdrop-blur-xs">
+            <Link href="/" className="hover:text-[var(--rose-ink)]">
+              Contents
             </Link>
             <span>/</span>
             <Link
               href={`/#${recipe.chapterId}`}
-              className="hover:text-[var(--raspberry)]"
+              className="hover:text-[var(--rose-ink)]"
             >
-              Chapter {recipe.chapterNumber}: {recipe.chapterTitle}
+              Ch. {recipe.chapterNumber}: {recipe.chapterTitle}
             </Link>
           </div>
 
           <button
             type="button"
             onClick={() => setKitchenMode(true)}
-            className="inline-flex items-center gap-2 rounded-full bg-[var(--raspberry)] px-5 py-2.5 text-sm font-semibold text-[#FAF6EE] shadow-sm transition hover:bg-[#B23E3E] active:scale-[0.99]"
+            className="inline-flex items-center gap-2 rounded-full bg-[var(--rose-ink)] px-5 py-2 text-xs font-bold text-white shadow-xs transition hover:bg-[#9E3958] active:scale-[0.99] sm:text-sm"
           >
-            <KitchenDoodle kind={chapter?.doodle || "whisk"} className="h-4 w-4" />
+            <RoseCakeSvg className="h-4 w-4" />
             Enter Kitchen Mode
           </button>
         </div>
+      </div>
 
-        {/* Recipe Editorial Header */}
-        <header className="mt-8 border-b border-[var(--ink)]/12 pb-8">
+      {/* Crisp Porcelain Book Page */}
+      <article className="mx-auto max-w-4xl px-5 pt-10 sm:px-10 sm:pt-14">
+        {/* ALL-CAPS Periwinkle Lavender Recipe Title */}
+        <header>
           <div className="flex flex-wrap items-center gap-2">
-            <span className="rounded-full bg-[#D99432]/16 px-3 py-1 text-xs font-semibold text-[#8C5A10]">
+            <span className="rounded-full bg-[var(--blush)] px-3 py-0.5 text-xs font-bold text-[var(--rose-ink)]">
               {kidLevelLabel(recipe.funMeta.kidLevel)}
-            </span>
-            <span className="rounded-full bg-[var(--butter)] px-3 py-1 text-xs font-semibold text-[var(--walnut)]">
-              Mess Level: {"•".repeat(recipe.funMeta.messLevel)}
             </span>
             {recipe.funMeta.heritage.map((h) => (
               <span
                 key={h}
-                className="rounded-full border border-[var(--ink)]/12 px-3 py-1 text-xs font-semibold capitalize text-[var(--walnut)]"
+                className="rounded-full border border-[var(--lavender)]/60 px-3 py-0.5 text-xs font-bold text-[var(--lavender-deep)]"
               >
                 {h === "taiwanese"
                   ? "Taiwanese Roots"
@@ -552,287 +561,284 @@ export function RecipeView({
             ))}
           </div>
 
-          <h1 className="font-display mt-4 text-4xl font-semibold leading-tight tracking-tight text-[var(--ink)] sm:text-5xl">
+          <h1 className="mt-4 text-3xl font-bold leading-tight tracking-[0.06em] text-[var(--lavender-deep)] uppercase sm:text-4xl">
             {recipe.title}
           </h1>
-
-          {/* Metadata Strip */}
-          <div className="mt-6 flex flex-wrap gap-6 text-sm">
-            {recipe.meta.prepTime && (
-              <div>
-                <p className="text-[11px] font-bold uppercase tracking-wider text-[var(--walnut)]">
-                  Prep
-                </p>
-                <p className="tabular-nums mt-0.5 font-semibold text-[var(--ink)]">
-                  {recipe.meta.prepTime}
-                </p>
-              </div>
-            )}
-            {recipe.meta.cookTime && (
-              <div>
-                <p className="text-[11px] font-bold uppercase tracking-wider text-[var(--walnut)]">
-                  Cook / Bake
-                </p>
-                <p className="tabular-nums mt-0.5 font-semibold text-[var(--ink)]">
-                  {recipe.meta.cookTime}
-                </p>
-              </div>
-            )}
-            {recipe.meta.totalTime && (
-              <div>
-                <p className="text-[11px] font-bold uppercase tracking-wider text-[var(--walnut)]">
-                  Total
-                </p>
-                <p className="tabular-nums mt-0.5 font-semibold text-[var(--ink)]">
-                  {recipe.meta.totalTime}
-                </p>
-              </div>
-            )}
-            {recipe.meta.yieldText && (
-              <div>
-                <p className="text-[11px] font-bold uppercase tracking-wider text-[var(--walnut)]">
-                  Yield
-                </p>
-                <p className="tabular-nums mt-0.5 font-semibold text-[var(--ink)]">
-                  {recipe.meta.yieldText}
-                </p>
-              </div>
-            )}
-          </div>
         </header>
 
-        {/* Story & Family Marginalia Spread */}
-        <section className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-12">
-          <div className="lg:col-span-7">
-            <div className="font-story space-y-4 text-lg leading-8 text-[var(--ink)]/90">
-              {recipe.story.map((para, idx) => (
-                <p key={idx}>{para}</p>
-              ))}
-            </div>
-          </div>
+        {/* Story Headnote in Classic Book Serif (EB Garamond / Minion Pro feel) */}
+        <section className="font-story mt-6 space-y-4 text-lg leading-8 text-[var(--ink)]/92 sm:text-[1.2rem] sm:leading-[1.8]">
+          {recipe.story.map((para, idx) => (
+            <p key={idx}>{para}</p>
+          ))}
+        </section>
 
-          {/* Multi-Voice Marginalia Notes */}
-          <aside className="space-y-4 lg:col-span-5">
+        {/* Signature Full-Width Family Note Bands (Robin's-Egg Blue for Margot's Note!) */}
+        {recipe.voices.length > 0 && (
+          <section className="mt-7 space-y-3.5">
             {recipe.voices.map((voice, idx) => {
-              const voiceStyle =
+              const bandStyle =
                 voice.speaker === "margot"
-                  ? "border-[#C84B4B]/30 bg-[#C84B4B]/8 text-[#6E1F1F]"
+                  ? "bg-[var(--robin-egg)] text-[var(--robin-ink)]"
                   : voice.speaker === "laolao"
-                    ? "border-[#4E6E58]/30 bg-[#4E6E58]/10 text-[#26402F]"
-                    : "border-[#3B5B8A]/30 bg-[#3B5B8A]/10 text-[#1E3557]";
+                    ? "bg-[var(--matcha-note)] text-[var(--matcha-ink)]"
+                    : "bg-[var(--lavender-note)] text-[var(--lavender-ink)]";
               return (
                 <div
                   key={`${voice.speaker}-${idx}`}
-                  className={`rounded-3xl border p-5 shadow-xs ${voiceStyle}`}
+                  className={`rounded-md px-6 py-5 sm:px-7 ${bandStyle}`}
                 >
-                  <p className="font-hand text-2xl font-bold leading-none">
-                    {voice.label}
-                  </p>
-                  <p className="font-story mt-2.5 text-base italic leading-relaxed text-[var(--ink)]/90">
-                    “{voice.text}”
+                  <p className="font-hand-body text-lg leading-relaxed sm:text-[1.2rem]">
+                    <span className="font-hand mr-1.5 text-2xl font-bold">
+                      {voice.label}:
+                    </span>{" "}
+                    <span className="italic">{voice.text}</span>
                   </p>
                 </div>
               );
             })}
+          </section>
+        )}
 
-            {recipe.photoCount > 0 && (
-              <div className="rounded-3xl border border-dashed border-[var(--ink)]/18 bg-[var(--butter)]/55 p-5">
-                <div className="flex items-center gap-3">
-                  <KitchenDoodle
-                    kind={chapter?.doodle || "cake"}
-                    className="h-8 w-8 text-[var(--walnut)]"
-                  />
+        {/* Featured Proof Photo for Chocolate Raspberry Cake */}
+        {recipe.slug === "chocolate-raspberry-cake" && (
+          <div className="mt-8 overflow-hidden rounded-2xl border-[3px] border-[var(--lavender)]/70 bg-[var(--sugar-cloud)] p-2">
+            <div className="relative aspect-[4/3] overflow-hidden rounded-xl">
+              <Image
+                src="/images/proofs/margot-sprinkles-cake.jpg"
+                alt="Margot decorating a two-tier chocolate cake with sprinkles"
+                fill
+                sizes="(max-width: 896px) 92vw, 800px"
+                className="object-cover object-center"
+              />
+            </div>
+          </div>
+        )}
+
+        {/* Lavender Wavy Hairline Divider */}
+        <WavyDivider className="my-9" />
+
+        {/* Two-Column Meta Card (Scalloped Blush Lattice) + Ingredients */}
+        <section className="grid grid-cols-1 items-start gap-8 md:grid-cols-12">
+          <div className="md:col-span-4">
+            <ScallopedMetaCard>
+              <dl className="space-y-4 text-sm text-[var(--ink)]">
+                {recipe.meta.prepTime && (
                   <div>
-                    <p className="text-xs font-bold uppercase tracking-wider text-[var(--walnut)]">
-                      Family Photo Slot ({recipe.photoCount} in manuscript)
-                    </p>
-                    <p className="mt-0.5 text-xs text-[var(--walnut)]">
-                      Drop photos into{" "}
-                      <code className="rounded bg-[var(--paper)] px-1 py-0.5 text-[11px]">
-                        public/images/cookbook/{recipe.slug}-1.jpg
-                      </code>
-                    </p>
+                    <dt className="font-bold">Prep time:</dt>
+                    <dd className="tabular-nums mt-0.5 font-medium">
+                      {recipe.meta.prepTime}
+                    </dd>
                   </div>
-                </div>
-              </div>
-            )}
-          </aside>
-        </section>
-
-        {/* Ingredients + Instructions Split */}
-        <section className="mt-12 grid grid-cols-1 gap-10 lg:grid-cols-12">
-          {/* Ingredients Column */}
-          <div className="lg:col-span-5">
-            <div className="sticky top-20 rounded-[2rem] border border-[var(--ink)]/10 bg-[var(--butter)]/75 p-6">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <h2 className="font-display text-2xl font-semibold text-[var(--ink)]">
-                  Ingredients
-                </h2>
-                <div className="flex items-center gap-1 rounded-full bg-[var(--paper)] p-1 text-xs font-semibold">
-                  {[0.5, 1, 2].map((mult) => (
-                    <button
-                      key={mult}
-                      type="button"
-                      onClick={() => setScale(mult)}
-                      className={`rounded-full px-2.5 py-1 transition ${
-                        scale === mult
-                          ? "bg-[var(--ink)] text-[var(--paper)]"
-                          : "text-[var(--walnut)] hover:text-[var(--ink)]"
-                      }`}
-                    >
-                      {mult === 0.5 ? "½×" : `${mult}×`}
-                    </button>
-                  ))}
-                  {hasMetricIngredients && (
-                    <button
-                      type="button"
-                      onClick={() => setPreferMetric((m) => !m)}
-                      className={`ml-1 rounded-full px-2.5 py-1 transition ${
-                        preferMetric
-                          ? "bg-[var(--sage)] text-[var(--paper)]"
-                          : "text-[var(--walnut)] hover:text-[var(--ink)]"
-                      }`}
-                    >
-                      {preferMetric ? "Grams" : "US"}
-                    </button>
+                )}
+                {recipe.meta.cookTime && (
+                  <div>
+                    <dt className="font-bold">Cook / Bake time:</dt>
+                    <dd className="tabular-nums mt-0.5 font-medium">
+                      {recipe.meta.cookTime}
+                    </dd>
+                  </div>
+                )}
+                {recipe.meta.totalTime && (
+                  <div>
+                    <dt className="font-bold">Total time:</dt>
+                    <dd className="tabular-nums mt-0.5 font-medium">
+                      {recipe.meta.totalTime}
+                    </dd>
+                  </div>
+                )}
+                {recipe.meta.yieldText && (
+                  <div>
+                    <dt className="font-bold">Yields:</dt>
+                    <dd className="tabular-nums mt-0.5 font-medium">
+                      {recipe.meta.yieldText}
+                    </dd>
+                  </div>
+                )}
+                {!recipe.meta.prepTime &&
+                  !recipe.meta.cookTime &&
+                  !recipe.meta.totalTime &&
+                  !recipe.meta.yieldText && (
+                    <div>
+                      <dt className="font-bold">Kitchen Project:</dt>
+                      <dd className="mt-0.5 font-medium">
+                        {kidLevelLabel(recipe.funMeta.kidLevel)}
+                      </dd>
+                    </div>
                   )}
-                </div>
-              </div>
+              </dl>
+            </ScallopedMetaCard>
 
-              {scale !== 1 && (
-                <p className="mt-3 rounded-xl bg-[#D99432]/16 px-3 py-2 text-xs text-[#85540E]">
-                  Scaling tip: Pan sizes and bake times don’t scale linearly—keep
-                  an eye on visual doneness cues!
-                </p>
-              )}
-
-              {recipe.meta.ingredientNote && (
-                <p className="font-story mt-3 text-xs italic text-[var(--walnut)]">
-                  Note: {recipe.meta.ingredientNote}
-                </p>
-              )}
-
-              <div className="mt-5 space-y-5">
-                {groupedIngredients.map((group, gIdx) => (
-                  <div key={gIdx}>
-                    {group.title && (
-                      <h3 className="mb-2 text-xs font-bold uppercase tracking-wider text-[var(--raspberry)]">
-                        {group.title}
-                      </h3>
-                    )}
-                    <ul className="space-y-2.5">
-                      {group.items.map(({ index, item }) => {
-                        const checked = Boolean(checkedIngredients[index]);
-                        return (
-                          <li key={index}>
-                            <label className="flex cursor-pointer items-start gap-3 text-sm leading-relaxed">
-                              <input
-                                type="checkbox"
-                                checked={checked}
-                                onChange={() =>
-                                  setCheckedIngredients((prev) => ({
-                                    ...prev,
-                                    [index]: !prev[index],
-                                  }))
-                                }
-                                className="mt-1 h-4 w-4 shrink-0 rounded accent-[var(--sage)]"
-                              />
-                              <span
-                                className={
-                                  checked
-                                    ? "text-[var(--walnut)] line-through decoration-[var(--raspberry)]/60"
-                                    : "text-[var(--ink)]"
-                                }
-                              >
-                                {formatScaledIngredient(
-                                  item,
-                                  scale,
-                                  preferMetric,
-                                )}
-                              </span>
-                            </label>
-                          </li>
-                        );
-                      })}
-                    </ul>
-                  </div>
+            {/* Batch Scaling Controls */}
+            <div className="mt-4 rounded-2xl border border-[var(--lavender)]/45 bg-[var(--sugar-cloud)] p-3.5 text-center">
+              <p className="text-[11px] font-bold tracking-wider text-[var(--lavender-deep)] uppercase">
+                Scale Batch
+              </p>
+              <div className="mt-2 flex flex-wrap justify-center gap-1.5 text-xs font-bold">
+                {[0.5, 1, 2].map((mult) => (
+                  <button
+                    key={mult}
+                    type="button"
+                    onClick={() => setScale(mult)}
+                    className={`rounded-full px-3 py-1 transition ${
+                      scale === mult
+                        ? "bg-[var(--lavender-deep)] text-white"
+                        : "border border-[var(--lavender)]/50 bg-white text-[var(--muted)] hover:text-[var(--ink)]"
+                    }`}
+                  >
+                    {mult === 0.5 ? "½×" : `${mult}×`}
+                  </button>
                 ))}
+                {hasMetricIngredients && (
+                  <button
+                    type="button"
+                    onClick={() => setPreferMetric((m) => !m)}
+                    className={`rounded-full px-3 py-1 transition ${
+                      preferMetric
+                        ? "bg-[var(--robin-egg)] text-[var(--robin-ink)]"
+                        : "border border-[var(--lavender)]/50 bg-white text-[var(--muted)] hover:text-[var(--ink)]"
+                    }`}
+                  >
+                    {preferMetric ? "Grams" : "US"}
+                  </button>
+                )}
               </div>
+              {scale !== 1 && (
+                <p className="mt-2 text-[11px] leading-snug text-[var(--rose-ink)]">
+                  Pan sizes &amp; bake times don’t scale linearly—watch visual
+                  doneness cues!
+                </p>
+              )}
             </div>
           </div>
 
-          {/* Instructions Column */}
-          <div className="lg:col-span-7">
-            <div className="flex items-center justify-between">
-              <h2 className="font-display text-2xl font-semibold text-[var(--ink)]">
-                Method
-              </h2>
-              <button
-                type="button"
-                onClick={() => setKitchenMode(true)}
-                className="text-xs font-semibold text-[var(--raspberry)] underline underline-offset-4 hover:text-[#9E3232]"
-              >
-                Open big-type Kitchen Mode →
-              </button>
+          {/* Ingredients List in Bryant-like Quicksand */}
+          <div className="md:col-span-8">
+            <h2 className="text-2xl font-bold text-[var(--lavender-deep)]">
+              Ingredients:
+            </h2>
+
+            {recipe.meta.ingredientNote && (
+              <p className="font-story mt-1.5 text-sm italic text-[var(--muted)]">
+                ({recipe.meta.ingredientNote})
+              </p>
+            )}
+
+            <div className="mt-4 space-y-5">
+              {groupedIngredients.map((group, gIdx) => (
+                <div key={gIdx}>
+                  {group.title && (
+                    <h3 className="mb-2 text-base font-bold text-[var(--ink)]">
+                      {group.title}
+                    </h3>
+                  )}
+                  <ul className="space-y-2.5">
+                    {group.items.map(({ index, item }) => {
+                      const checked = Boolean(checkedIngredients[index]);
+                      return (
+                        <li key={index}>
+                          <label className="flex cursor-pointer items-start gap-3 text-[15px] font-semibold leading-snug">
+                            <input
+                              type="checkbox"
+                              checked={checked}
+                              onChange={() =>
+                                setCheckedIngredients((prev) => ({
+                                  ...prev,
+                                  [index]: !prev[index],
+                                }))
+                              }
+                              className="mt-0.5 h-4 w-4 shrink-0 rounded accent-[var(--rose-ink)]"
+                            />
+                            <span
+                              className={
+                                checked
+                                  ? "text-[var(--muted)] line-through decoration-[var(--rose)]"
+                                  : "text-[var(--ink)]"
+                              }
+                            >
+                              {formatScaledIngredient(
+                                item,
+                                scale,
+                                preferMetric,
+                              )}
+                            </span>
+                          </label>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </div>
+              ))}
             </div>
+          </div>
+        </section>
 
-            <ol className="mt-6 space-y-5">
-              {recipe.steps.map((step, idx) => {
-                const done = Boolean(completedSteps[idx]);
-                return (
-                  <li
-                    key={idx}
-                    className={`rounded-3xl border p-5 transition ${
-                      done
-                        ? "border-[#4E6E58]/30 bg-[#4E6E58]/8 opacity-75"
-                        : "border-[var(--ink)]/10 bg-[var(--paper)]"
-                    }`}
+        {/* Second Lavender Wavy Hairline Divider */}
+        <WavyDivider className="my-10" />
+
+        {/* Instructions with Ornate Green-Fairy-Inspired Numerals */}
+        <section>
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h2 className="text-2xl font-bold text-[var(--lavender-deep)]">
+              Instructions:
+            </h2>
+            <button
+              type="button"
+              onClick={() => setKitchenMode(true)}
+              className="text-xs font-bold text-[var(--rose-ink)] underline decoration-[var(--ribbon-pink)] underline-offset-4 hover:text-[var(--ink)]"
+            >
+              Switch to big-type Kitchen Mode →
+            </button>
+          </div>
+
+          <ol className="mt-6 space-y-6">
+            {recipe.steps.map((step, idx) => {
+              const done = Boolean(completedSteps[idx]);
+              return (
+                <li
+                  key={idx}
+                  className={`flex gap-4 rounded-2xl border p-4 transition sm:p-5 ${
+                    done
+                      ? "border-[var(--robin-egg)] bg-[var(--gingham-blue-soft)]/55 opacity-75"
+                      : "border-transparent hover:border-[var(--lavender)]/35 hover:bg-[var(--sugar-cloud)]/50"
+                  }`}
+                >
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setCompletedSteps((prev) => ({
+                        ...prev,
+                        [idx]: !prev[idx],
+                      }))
+                    }
+                    title="Mark step complete"
+                    className="font-display shrink-0 self-start text-2xl leading-none text-[var(--ink)] transition hover:text-[var(--rose-ink)] sm:text-3xl"
                   >
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <button
-                        type="button"
-                        onClick={() =>
-                          setCompletedSteps((prev) => ({
-                            ...prev,
-                            [idx]: !prev[idx],
-                          }))
-                        }
-                        className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[var(--walnut)]"
-                      >
-                        <span
-                          className={`flex h-6 w-6 items-center justify-center rounded-full text-xs ${
-                            done
-                              ? "bg-[var(--sage)] text-[var(--paper)]"
-                              : "bg-[var(--butter)] text-[var(--ink)]"
-                          }`}
-                        >
-                          {done ? "✓" : idx + 1}
-                        </span>
-                        Step {idx + 1}
-                      </button>
+                    {done ? "✓" : `${idx + 1}.`}
+                  </button>
 
-                      <div className="flex flex-wrap gap-1.5">
-                        {step.kidJob && (
-                          <span className="rounded-full bg-[#D99432]/16 px-2.5 py-0.5 text-[11px] font-semibold text-[#8C5A10]">
-                            Kid Job: {step.kidJob}
-                          </span>
-                        )}
-                        {step.adultSafety && (
-                          <span className="rounded-full bg-[#C84B4B]/12 px-2.5 py-0.5 text-[11px] font-semibold text-[#9F3232]">
-                            Adult Heat
-                          </span>
-                        )}
-                      </div>
-                    </div>
-
-                    <p className="mt-3 text-base leading-7 text-[var(--ink)]/92">
+                  <div className="flex-1">
+                    <p className="font-story text-lg leading-8 text-[var(--ink)]/92">
                       {step.text}
                     </p>
 
-                    {(step.sensoryCue || step.timerMinutes) && (
-                      <div className="mt-4 flex flex-wrap items-center gap-2.5">
+                    {(step.kidJob ||
+                      step.adultSafety ||
+                      step.sensoryCue ||
+                      step.timerMinutes) && (
+                      <div className="mt-3.5 flex flex-wrap items-center gap-2">
+                        {step.kidJob && (
+                          <span className="rounded-full bg-[var(--robin-egg)]/65 px-3 py-0.5 text-xs font-bold text-[var(--robin-ink)]">
+                            Margot’s Job: {step.kidJob}
+                          </span>
+                        )}
+                        {step.adultSafety && (
+                          <span className="rounded-full bg-[var(--blush)] px-3 py-0.5 text-xs font-bold text-[var(--rose-ink)]">
+                            Adult Heat
+                          </span>
+                        )}
                         {step.sensoryCue && (
-                          <span className="rounded-full bg-[#3B5B8A]/10 px-3 py-1 text-xs font-medium text-[#2B466E]">
+                          <span className="rounded-full bg-[var(--lavender-note)] px-3 py-0.5 text-xs font-bold text-[var(--lavender-ink)]">
                             Look for: {step.sensoryCue}
                           </span>
                         )}
@@ -846,79 +852,87 @@ export function RecipeView({
                                 step.lockTimer,
                               )
                             }
-                            className="rounded-full bg-[var(--ink)] px-3.5 py-1 text-xs font-semibold text-[var(--paper)] transition hover:bg-[var(--raspberry)]"
+                            className="rounded-full bg-[var(--ink)] px-3.5 py-1 text-xs font-bold text-white transition hover:bg-[var(--rose-ink)]"
                           >
-                            ⏱ Start {step.timerLabel || `${step.timerMinutes} min`}
+                            ⏱ Start{" "}
+                            {step.timerLabel || `${step.timerMinutes} min`}
                           </button>
                         )}
                       </div>
                     )}
-                  </li>
-                );
-              })}
-            </ol>
-
-            {/* Family Kitchen Memory Log */}
-            <div className="mt-12 rounded-3xl border border-[var(--ink)]/10 bg-[var(--butter)]/60 p-6">
-              <div className="flex items-center gap-2">
-                <HeartDoodle className="h-4 w-4 text-[var(--raspberry)]" />
-                <h3 className="font-display text-xl font-semibold text-[var(--ink)]">
-                  Family Kitchen Memory Log
-                </h3>
-              </div>
-              <p className="font-story mt-1 text-sm italic text-[var(--walnut)]">
-                Jot down what Margot or Baby Jo said while making this (saved on
-                this device).
-              </p>
-
-              <form onSubmit={saveMemory} className="mt-4 flex gap-2">
-                <input
-                  type="text"
-                  value={memoryDraft}
-                  onChange={(e) => setMemoryDraft(e.target.value)}
-                  placeholder="e.g., Margot added extra cinnamon and Daddy snuck two..."
-                  className="flex-1 rounded-full border border-[var(--ink)]/15 bg-[var(--paper)] px-4 py-2 text-sm text-[var(--ink)] focus:border-[var(--raspberry)] focus:outline-none"
-                />
-                <button
-                  type="submit"
-                  className="rounded-full bg-[var(--ink)] px-4 py-2 text-xs font-semibold text-[var(--paper)] transition hover:bg-[var(--raspberry)]"
-                >
-                  Save Note
-                </button>
-              </form>
-
-              {memories.length > 0 && (
-                <ul className="mt-4 space-y-2">
-                  {memories.map((m) => (
-                    <li
-                      key={m.id}
-                      className="rounded-2xl bg-[var(--paper)] px-4 py-3 text-sm"
-                    >
-                      <span className="font-hand text-base text-[var(--raspberry)]">
-                        {m.date}
-                      </span>
-                      <p className="font-story mt-0.5 text-[var(--ink)]">
-                        {m.note}
-                      </p>
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </div>
-          </div>
+                  </div>
+                </li>
+              );
+            })}
+          </ol>
         </section>
 
-        {/* Previous / Next Recipe Book Navigation */}
-        <nav className="mt-16 flex flex-col justify-between gap-4 border-t border-[var(--ink)]/12 pt-8 sm:flex-row">
+        {/* Family Kitchen Memory Log */}
+        <section className="mt-12 rounded-3xl border border-[var(--lavender)]/45 bg-[var(--sugar-cloud)] p-6">
+          <div className="flex items-center gap-2">
+            <HeartDoodle className="h-4 w-4 text-[var(--rose-ink)]" />
+            <h3 className="text-lg font-bold text-[var(--lavender-deep)]">
+              Family Kitchen Memory Log
+            </h3>
+          </div>
+          <p className="font-story mt-1 text-base italic text-[var(--muted)]">
+            Jot down what Margot or Baby Jo said while making this (saved on
+            this device).
+          </p>
+
+          <form onSubmit={saveMemory} className="mt-4 flex gap-2">
+            <input
+              type="text"
+              value={memoryDraft}
+              onChange={(e) => setMemoryDraft(e.target.value)}
+              placeholder="e.g., Margot added extra cinnamon and Daddy snuck two..."
+              className="flex-1 rounded-full border border-[var(--lavender)] bg-white px-4 py-2 text-sm text-[var(--ink)] focus:border-[var(--rose-ink)] focus:outline-none"
+            />
+            <button
+              type="submit"
+              className="rounded-full bg-[var(--rose-ink)] px-4 py-2 text-xs font-bold text-white transition hover:bg-[#9E3958]"
+            >
+              Save Note
+            </button>
+          </form>
+
+          {memories.length > 0 && (
+            <ul className="mt-4 space-y-2">
+              {memories.map((m) => (
+                <li
+                  key={m.id}
+                  className="rounded-2xl border border-[var(--lavender)]/30 bg-white px-4 py-3 text-sm"
+                >
+                  <span className="font-hand text-lg text-[var(--rose-ink)]">
+                    {m.date}
+                  </span>
+                  <p className="font-story mt-0.5 text-base text-[var(--ink)]">
+                    {m.note}
+                  </p>
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
+
+        {/* Running Book Footer & Prev / Next */}
+        <div className="mt-14 flex flex-col items-center">
+          <BotanicalSprigSvg className="h-4 w-24" />
+          <p className="mt-2 text-xs font-bold tracking-[0.2em] text-[var(--lavender-deep)] uppercase">
+            Christine Chang and Margot Mateo
+          </p>
+        </div>
+
+        <nav className="mt-8 flex flex-col justify-between gap-4 border-t border-[var(--lavender)]/35 pt-7 sm:flex-row">
           {prevRecipe ? (
             <Link
               href={`/recipes/${prevRecipe.slug}`}
-              className="group rounded-2xl border border-[var(--ink)]/10 bg-[var(--paper)] px-5 py-4 transition hover:border-[var(--raspberry)]/40"
+              className="group rounded-2xl border border-[var(--lavender)]/45 bg-white px-5 py-4 transition hover:border-[var(--rose)]"
             >
-              <span className="text-xs font-semibold uppercase tracking-wider text-[var(--walnut)]">
+              <span className="text-xs font-bold tracking-wider text-[var(--muted)] uppercase">
                 ← Previous Recipe
               </span>
-              <span className="font-display mt-1 block text-lg font-semibold group-hover:text-[var(--raspberry)]">
+              <span className="mt-1 block text-base font-bold tracking-wide text-[var(--lavender-deep)] uppercase group-hover:text-[var(--rose-ink)]">
                 {prevRecipe.title}
               </span>
             </Link>
@@ -929,18 +943,18 @@ export function RecipeView({
           {nextRecipe && (
             <Link
               href={`/recipes/${nextRecipe.slug}`}
-              className="group rounded-2xl border border-[var(--ink)]/10 bg-[var(--paper)] px-5 py-4 text-right transition hover:border-[var(--raspberry)]/40"
+              className="group rounded-2xl border border-[var(--lavender)]/45 bg-white px-5 py-4 text-right transition hover:border-[var(--rose)]"
             >
-              <span className="text-xs font-semibold uppercase tracking-wider text-[var(--walnut)]">
+              <span className="text-xs font-bold tracking-wider text-[var(--muted)] uppercase">
                 Next Recipe →
               </span>
-              <span className="font-display mt-1 block text-lg font-semibold group-hover:text-[var(--raspberry)]">
+              <span className="mt-1 block text-base font-bold tracking-wide text-[var(--lavender-deep)] uppercase group-hover:text-[var(--rose-ink)]">
                 {nextRecipe.title}
               </span>
             </Link>
           )}
         </nav>
-      </div>
+      </article>
 
       <TimerDock
         timers={timers}
@@ -972,24 +986,24 @@ function TimerDock({
           key={timer.id}
           className={`flex items-center gap-3 rounded-full border px-4 py-2.5 text-sm shadow-xl backdrop-blur-md ${
             timer.finished
-              ? "border-[#C84B4B] bg-[#C84B4B] text-[#FAF6EE]"
+              ? "border-[#E67E9D] bg-[#B84768] text-white"
               : timer.locked
-                ? "border-[#D99432] bg-[#261E1A] text-[#FAF6EE]"
-                : "border-white/15 bg-[#261E1A]/95 text-[#FAF6EE]"
+                ? "border-[#A6D7DF] bg-[#1E1D22] text-white"
+                : "border-[#B8B0CD]/40 bg-[#1E1D22]/95 text-white"
           }`}
         >
-          <span className="font-semibold">
+          <span className="font-bold">
             {timer.locked && !timer.finished ? "🔒 " : "⏱ "}
             {timer.label}
           </span>
-          <span className="tabular-nums font-mono text-base font-bold text-[#F5C16C]">
+          <span className="tabular-nums font-mono text-base font-bold text-[#A6D7DF]">
             {timer.finished ? "DONE!" : formatClock(timer.remainingSeconds)}
           </span>
           {!timer.finished && (
             <button
               type="button"
               onClick={() => onToggle(timer.id)}
-              className="rounded-full bg-white/15 px-2.5 py-0.5 text-xs font-semibold hover:bg-white/25"
+              className="rounded-full bg-white/15 px-2.5 py-0.5 text-xs font-bold hover:bg-white/25"
             >
               {timer.running ? "Pause" : "Resume"}
             </button>
@@ -997,7 +1011,7 @@ function TimerDock({
           <button
             type="button"
             onClick={() => onAddMinute(timer.id)}
-            className="rounded-full bg-white/15 px-2 py-0.5 text-xs font-semibold hover:bg-white/25"
+            className="rounded-full bg-white/15 px-2.5 py-0.5 text-xs font-bold hover:bg-white/25"
           >
             +1m
           </button>

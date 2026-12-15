@@ -94,8 +94,8 @@ Designed for two real-world moments — curled up on the couch reading family me
   <tr>
     <td width="50%" valign="top">
       <sub><samp>LAYER 01 · </samp><a href="src/app/globals.css"><code>globals.css</code></a> &amp; <a href="src/app/layout.tsx"><code>layout.tsx</code></a></sub><br>
-      <strong>Heirloom Style System</strong><br>
-      <sub>Warm Flour, Cream Butter, Raspberry Jam, Challah Honey, Scallion Sage, Hanukkah Cobalt, and Cast Iron tokens paired with <code>Fraunces</code>, <code>Newsreader</code>, <code>Plus Jakarta Sans</code>, and <code>Caveat</code>.</sub>
+      <strong>Print-Proof Style System</strong><br>
+      <sub>Powder Blue &amp; Blush Pink gingham, Frosting Blush medallions, Robin’s-Egg Blue <em>Margot’s Notes</em>, and Periwinkle Lavender accents paired with <code>Rye</code>, <code>Quicksand</code>, <code>EB Garamond</code>, <code>Caveat</code>, and <code>Patrick Hand</code>.</sub>
     </td>
     <td width="50%" valign="top">
       <sub><samp>LAYER 02 · </samp><a href="src/content/cookbook.json"><code>src/content/cookbook.json</code></a></sub><br>
@@ -133,9 +133,8 @@ Designed for two real-world moments — curled up on the couch reading family me
 <summary><sub><samp>VIEW STYLE TOKENS &amp; PHOTO DROP-IN GUIDE ↘</samp></sub></summary>
 <br>
 
-- **Color Polarity:** Story Mode rests on **Warm Flour** (`#FAF6EE`) and **Cream Butter** (`#F2E9DA`) with **Espresso Bean** (`#261E1A`) ink; Kitchen Mode defaults to **Cast Iron** (`#1C1917`) for glare-free evening cooking.
-- **Heritage Accents:** **Raspberry Jam** (`#C84B4B`) for Margot’s birthday cakes & CTAs, **Challah Honey** (`#D99432`) for Kid Jobs & timers, **Scallion Sage** (`#4E6E58`) for *LaoLao’s Kitchen*, and **Hanukkah Cobalt** (`#3B5B8A`) for *Cooking with Bubbee*.
-- **Adding Family Photos:** Drop exported Google Doc photos or Megan Jo’s originals into `public/images/cookbook/` named by recipe slug (e.g. `piggy-sweet-bean-buns-1.jpg`).
+- **Print-Proof Palette:** Pure Porcelain (`#FFFFFF`) interior pages framed by **KitchenAid Blue** (`#D0E8EF`) & **Strawberry Milk** (`#F7DCE1`) CSS gingham, **Frosting Blush** (`#FADFDF`) scalloped medallions, **Robin’s-Egg Blue** (`#A6D7DF`) *Margot’s Note* bands, and **Periwinkle Frost** (`#B8B0CD`) / **Deep Lavender** (`#6C618E`) typography; Kitchen Mode defaults to **Cast Iron Slate** (`#1E1D22`).
+- **Family Photography:** Includes Megan Jo’s cover & interior family portraits (`public/images/proofs/`). Additional recipe photos can be dropped into `public/images/cookbook/` named by recipe slug.
 
 </details>
 

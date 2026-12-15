@@ -1,32 +1,42 @@
 import type { Metadata } from "next";
 import {
   Caveat,
-  Fraunces,
-  Newsreader,
+  EB_Garamond,
   Noto_Serif_TC,
-  Plus_Jakarta_Sans,
+  Patrick_Hand,
+  Quicksand,
+  Rye,
 } from "next/font/google";
 import "./globals.css";
 
-const fraunces = Fraunces({
-  variable: "--font-fraunces",
+const rye = Rye({
+  variable: "--font-rye",
+  weight: "400",
   subsets: ["latin"],
-  axes: ["SOFT", "opsz"],
 });
 
-const newsreader = Newsreader({
-  variable: "--font-newsreader",
+const quicksand = Quicksand({
+  variable: "--font-quicksand",
+  weight: ["500", "600", "700"],
   subsets: ["latin"],
+});
+
+const ebGaramond = EB_Garamond({
+  variable: "--font-garamond",
+  weight: ["400", "500", "600"],
   style: ["normal", "italic"],
-});
-
-const plusJakarta = Plus_Jakarta_Sans({
-  variable: "--font-jakarta",
   subsets: ["latin"],
 });
 
 const caveat = Caveat({
   variable: "--font-caveat",
+  weight: ["600", "700"],
+  subsets: ["latin"],
+});
+
+const patrickHand = Patrick_Hand({
+  variable: "--font-patrick",
+  weight: "400",
   subsets: ["latin"],
 });
 
@@ -37,9 +47,9 @@ const notoSerifTC = Noto_Serif_TC({
 });
 
 export const metadata: Metadata = {
-  title: "Batter Together — Growing Up in the Kitchen",
+  title: "Batter Together — From First Whisks to Five Years Old",
   description:
-    "From First Whisks to Five Years Old: Margot & Jo's interactive family digital cookbook blending Taiwanese and Jewish culinary roots.",
+    "Christine Chang & Margot Mateo's interactive family digital cookbook blending Taiwanese and Jewish culinary roots.",
 };
 
 export default function RootLayout({
@@ -50,9 +60,9 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${fraunces.variable} ${newsreader.variable} ${plusJakarta.variable} ${caveat.variable} ${notoSerifTC.variable} h-full scroll-smooth antialiased`}
+      className={`${rye.variable} ${quicksand.variable} ${ebGaramond.variable} ${caveat.variable} ${patrickHand.variable} ${notoSerifTC.variable} h-full scroll-smooth antialiased`}
     >
-      <body className="min-h-full bg-[var(--paper)] text-[var(--ink)] font-sans selection:bg-[#D99432]/25 selection:text-[var(--ink)]">
+      <body className="min-h-full bg-[var(--porcelain)] text-[var(--ink)] font-sans selection:bg-[#A6D7DF]/45 selection:text-[var(--ink)]">
         {children}
       </body>
     </html>
