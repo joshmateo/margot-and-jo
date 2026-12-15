@@ -1,24 +1,13 @@
-import { Suspense } from "react";
-import { connection } from "next/server";
-import { HomeDashboard } from "@/components/home-dashboard";
-import { getHomeProvider } from "@/lib/home";
-
-async function LiveHomeView() {
-  await connection();
-  const snapshot = await getHomeProvider().getSnapshot();
-  return <HomeDashboard initialSnapshot={snapshot} />;
-}
+import { CookbookHome } from "@/components/cookbook/cookbook-home";
+import { SiteHeader } from "@/components/cookbook/site-header";
+import { getCookbook } from "@/lib/cookbook";
 
 export default function HomePage() {
+  const cookbook = getCookbook();
   return (
-    <Suspense
-      fallback={
-        <main className="min-h-screen bg-stone-950 p-10 text-stone-400">
-          Loading Home View…
-        </main>
-      }
-    >
-      <LiveHomeView />
-    </Suspense>
+    <>
+      <SiteHeader />
+      <CookbookHome cookbook={cookbook} />
+    </>
   );
 }
