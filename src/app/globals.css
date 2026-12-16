@@ -1,54 +1,56 @@
 @import "tailwindcss";
 
 :root {
-  /* Batter Together Print-Proof Palette */
+  /* Batter Together — Swiss Broadsheet × Print-Proof Pastel Tokens */
   --porcelain: #ffffff;
-  --sugar-cloud: #fdf8f8;
-  --ink: #231f20;
-  --muted: #6e6570;
+  --sugar-cloud: #fbf9fa;
+  --ink: #1a1819;
+  --muted: #655e68;
+  --rule: rgba(26, 24, 25, 0.12);
+  --rule-lavender: rgba(184, 176, 205, 0.55);
 
-  /* Gingham & Pastel Surfaces */
+  /* Print-Proof Gingham & Pastel Surfaces */
   --gingham-blue: #d0e8ef;
-  --gingham-blue-soft: #e8f5f9;
+  --gingham-blue-soft: #eef7fa;
   --gingham-pink: #f7dce1;
-  --gingham-pink-soft: #fceef1;
+  --gingham-pink-soft: #fdf2f4;
 
   /* Medallions, Ribbons & Accents */
   --blush: #fadfdf;
   --ribbon-pink: #f3b7bb;
   --rose: #e67e9d;
-  --rose-ink: #b84768;
+  --rose-ink: #b23f61;
 
   /* Multi-Voice Notes */
   --robin-egg: #a6d7df;
-  --robin-ink: #1c3d45;
+  --robin-ink: #17363e;
   --matcha-note: #d8e8dc;
-  --matcha-ink: #284732;
-  --lavender-note: #e6e1f2;
-  --lavender-ink: #3f355c;
+  --matcha-ink: #22402b;
+  --lavender-note: #e8e3f4;
+  --lavender-ink: #382f54;
 
   /* Lavender Typography & Borders */
   --lavender: #b8b0cd;
-  --lavender-deep: #6c618e;
+  --lavender-deep: #5e537d;
 
   /* Evening Kitchen Mode */
-  --cast-iron: #1e1d22;
+  --cast-iron: #151417;
 }
 
 @theme inline {
-  --font-display: var(--font-rye), Georgia, serif;
+  --font-sans: var(--font-plex-sans), -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, SFMono-Regular, monospace;
   --font-story: var(--font-garamond), var(--font-noto-tc), Georgia, serif;
-  --font-sans: var(--font-quicksand), -apple-system, BlinkMacSystemFont, sans-serif;
   --font-hand-bold: var(--font-caveat), cursive;
   --font-hand-body: var(--font-patrick), cursive;
 }
 
-.font-display {
-  font-family: var(--font-rye), Georgia, serif;
-}
-
 .font-story {
   font-family: var(--font-garamond), var(--font-noto-tc), Georgia, serif;
+}
+
+.font-mono {
+  font-family: var(--font-plex-mono), ui-monospace, SFMono-Regular, monospace;
 }
 
 .font-hand {
@@ -63,39 +65,39 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* Pure CSS Gingham Weaves matching AKW5300 Cover & Chapter Openers */
+/* Crisp Swiss-Scaled Gingham Weaves */
 .gingham-blue {
   background-color: #ffffff;
   background-image:
-    linear-gradient(90deg, rgba(166, 215, 223, 0.36) 50%, transparent 50%),
-    linear-gradient(rgba(166, 215, 223, 0.36) 50%, transparent 50%);
-  background-size: 44px 44px;
+    linear-gradient(90deg, rgba(166, 215, 223, 0.34) 50%, transparent 50%),
+    linear-gradient(rgba(166, 215, 223, 0.34) 50%, transparent 50%);
+  background-size: 32px 32px;
 }
 
 .gingham-pink {
   background-color: #ffffff;
   background-image:
-    linear-gradient(90deg, rgba(243, 183, 187, 0.34) 50%, transparent 50%),
-    linear-gradient(rgba(243, 183, 187, 0.34) 50%, transparent 50%);
-  background-size: 44px 44px;
+    linear-gradient(90deg, rgba(243, 183, 187, 0.32) 50%, transparent 50%),
+    linear-gradient(rgba(243, 183, 187, 0.32) 50%, transparent 50%);
+  background-size: 32px 32px;
 }
 
-/* Delicate Blush Diagonal Lattice for Recipe Prep/Cook/Yield Meta Cards */
+/* Delicate Blush Diagonal Lattice for Recipe Spec Rail */
 .lattice-blush {
   background-color: #fffdfd;
   background-image:
     repeating-linear-gradient(
       45deg,
-      rgba(243, 183, 187, 0.22) 0,
-      rgba(243, 183, 187, 0.22) 1px,
+      rgba(243, 183, 187, 0.24) 0,
+      rgba(243, 183, 187, 0.24) 1px,
       transparent 1px,
-      transparent 16px
+      transparent 14px
     ),
     repeating-linear-gradient(
       -45deg,
-      rgba(243, 183, 187, 0.22) 0,
-      rgba(243, 183, 187, 0.22) 1px,
+      rgba(243, 183, 187, 0.24) 0,
+      rgba(243, 183, 187, 0.24) 1px,
       transparent 1px,
-      transparent 16px
+      transparent 14px
     );
 }

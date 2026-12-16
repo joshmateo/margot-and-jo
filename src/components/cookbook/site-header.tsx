@@ -3,52 +3,52 @@ import { RoseCakeSvg } from "./motifs";
 
 export function SiteHeader({ compact = false }: { compact?: boolean }) {
   return (
-    <header className="sticky top-0 z-30 border-b border-[var(--lavender)]/35 bg-[var(--porcelain)]/95 backdrop-blur-md">
-      <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-3 sm:px-8">
+    <header className="sticky top-0 z-30 border-b border-[var(--rule)] bg-[var(--porcelain)]/95 backdrop-blur-md">
+      <div className="mx-auto flex max-w-[1440px] items-center justify-between px-5 py-3 sm:px-8">
         <Link
           href="/"
-          className="group inline-flex items-center gap-2.5 text-[var(--ink)]"
+          className="group inline-flex items-center gap-3 text-[var(--ink)]"
         >
-          <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[var(--blush)] ring-1 ring-[var(--lavender)]/50 transition group-hover:scale-105">
-            <RoseCakeSvg className="h-6 w-6" />
+          <span className="flex h-7 w-7 items-center justify-center border border-[var(--lavender)] bg-[var(--blush)]/75 transition group-hover:bg-[var(--blush)]">
+            <RoseCakeSvg className="h-4 w-4" />
           </span>
-          <div>
-            <span className="font-display block text-base tracking-wide text-[var(--ink)] sm:text-lg">
-              BATTER TOGETHER
+          <div className="flex items-baseline gap-2.5">
+            <span className="text-sm font-semibold tracking-[0.12em] text-[var(--ink)] uppercase">
+              Batter Together
             </span>
             {!compact && (
-              <span className="block text-[11px] font-semibold tracking-wider text-[var(--lavender-deep)] uppercase">
-                Christine Chang &amp; Margot Mateo
+              <span className="hidden font-mono text-[11px] tracking-wider text-[var(--muted)] uppercase sm:inline">
+                ED. 001 · CHANG &amp; MATEO
               </span>
             )}
           </div>
         </Link>
 
-        <nav className="flex items-center gap-1 text-xs font-semibold text-[var(--lavender-deep)] sm:gap-2 sm:text-sm">
+        <nav className="flex items-center gap-5 font-mono text-[11px] font-medium tracking-[0.1em] text-[var(--muted)] uppercase">
           <Link
-            href="/#picker"
-            className="rounded-full px-3 py-1.5 transition hover:bg-[var(--blush)]/70 hover:text-[var(--rose-ink)]"
+            href="/#index"
+            className="transition hover:text-[var(--ink)]"
           >
-            What to Bake?
+            01 Index
           </Link>
           <Link
-            href="/#chapters"
-            className="rounded-full px-3 py-1.5 transition hover:bg-[var(--blush)]/70 hover:text-[var(--rose-ink)]"
+            href="/#crew"
+            className="hidden transition hover:text-[var(--ink)] sm:inline"
           >
-            Contents
+            02 Crew
           </Link>
           <Link
             href="/#story"
-            className="hidden rounded-full px-3 py-1.5 transition hover:bg-[var(--blush)]/70 hover:text-[var(--rose-ink)] sm:inline-block"
+            className="hidden transition hover:text-[var(--ink)] md:inline"
           >
-            Introduction
+            03 Essay
           </Link>
           <Link
             href="/home"
-            className="rounded-full border border-[var(--lavender)]/60 bg-[var(--gingham-blue-soft)] px-3 py-1.5 text-[var(--robin-ink)] transition hover:bg-[var(--robin-egg)]/60"
+            className="border border-[var(--rule)] bg-[var(--gingham-blue-soft)] px-2.5 py-1 text-[var(--robin-ink)] transition hover:border-[var(--robin-ink)]/40"
             title="Smart Kitchen / Apple Home View"
           >
-            Home View
+            Home View ↗
           </Link>
         </nav>
       </div>

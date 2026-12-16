@@ -2,22 +2,22 @@ import type { Metadata } from "next";
 import {
   Caveat,
   EB_Garamond,
+  IBM_Plex_Mono,
+  IBM_Plex_Sans,
   Noto_Serif_TC,
   Patrick_Hand,
-  Quicksand,
-  Rye,
 } from "next/font/google";
 import "./globals.css";
 
-const rye = Rye({
-  variable: "--font-rye",
-  weight: "400",
+const plexSans = IBM_Plex_Sans({
+  variable: "--font-plex-sans",
+  weight: ["400", "500", "600", "700"],
   subsets: ["latin"],
 });
 
-const quicksand = Quicksand({
-  variable: "--font-quicksand",
-  weight: ["500", "600", "700"],
+const plexMono = IBM_Plex_Mono({
+  variable: "--font-plex-mono",
+  weight: ["400", "500", "600"],
   subsets: ["latin"],
 });
 
@@ -49,7 +49,7 @@ const notoSerifTC = Noto_Serif_TC({
 export const metadata: Metadata = {
   title: "Batter Together — From First Whisks to Five Years Old",
   description:
-    "Christine Chang & Margot Mateo's interactive family digital cookbook blending Taiwanese and Jewish culinary roots.",
+    "Christine Chang & Margot Mateo's Swiss-editorial family digital cookbook blending Taiwanese and Jewish culinary roots.",
 };
 
 export default function RootLayout({
@@ -60,9 +60,9 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${rye.variable} ${quicksand.variable} ${ebGaramond.variable} ${caveat.variable} ${patrickHand.variable} ${notoSerifTC.variable} h-full scroll-smooth antialiased`}
+      className={`${plexSans.variable} ${plexMono.variable} ${ebGaramond.variable} ${caveat.variable} ${patrickHand.variable} ${notoSerifTC.variable} h-full scroll-smooth antialiased`}
     >
-      <body className="min-h-full bg-[var(--porcelain)] text-[var(--ink)] font-sans selection:bg-[#A6D7DF]/45 selection:text-[var(--ink)]">
+      <body className="min-h-full bg-[var(--porcelain)] text-[var(--ink)] font-sans selection:bg-[#A6D7DF]/50 selection:text-[var(--ink)]">
         {children}
       </body>
     </html>
