@@ -61,7 +61,7 @@ jobs:
 
       - name: Open Pull Request with Google Doc updates
         if: steps.auth.outputs.configured == 'true' && steps.diff.outputs.changed == 'true'
-        uses: peter-evans/create-pull-request@v7
+        uses: peter-evans/create-pull-request@v8
         with:
           commit-message: "content: sync Batter Together updates from Google Doc"
           branch: sync/google-doc-cookbook
