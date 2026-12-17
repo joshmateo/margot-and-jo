@@ -203,13 +203,28 @@ async function fetchDocumentBody() {
     return doc.body?.content || [];
   }
 
+  if (process.env.CI) {
+    throw new Error(
+      "Missing GOOGLE_SERVICE_ACCOUNT_JSON or GOOGLE_ACCESS_TOKEN in CI environment. Configure the repository secret or run 'npm run sync' locally with gdocs CLI.",
+    );
+  }
+
   console.log(`Fetching Google Doc ${docId} via gdocs CLI...`);
-  const out = execFileSync("gdocs", ["readonly", "dump-body", docId], {
-    encoding: "utf8",
-    maxBuffer: 25 * 1024 * 1024,
-  });
-  const parsed = JSON.parse(out);
-  return parsed.content || parsed.body?.content || [];
+  try {
+    const out = execFileSync("gdocs", ["readonly", "dump-body", docId], {
+      encoding: "utf8",
+      maxBuffer: 25 * 1024 * 1024,
+    });
+    const parsed = JSON.parse(out);
+    return parsed.content || parsed.body?.content || [];
+  } catch (err) {
+    if (err && err.code === "ENOENT") {
+      throw new Error(
+        "gdocs CLI was not found on PATH. Set GOOGLE_SERVICE_ACCOUNT_JSON / GOOGLE_ACCESS_TOKEN, or pass --input <path/to/doc.json>.",
+      );
+    }
+    throw err;
+  }
 }
 
 function parseLeadingAmount(raw) {

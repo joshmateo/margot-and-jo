@@ -14,21 +14,37 @@ jobs:
   sync:
     runs-on: ubuntu-latest
     steps:
+      - name: Check Google Service Account configuration
+        id: auth
+        env:
+          GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
+        run: |
+          if [ -z "$GOOGLE_SERVICE_ACCOUNT_JSON" ]; then
+            echo "configured=false" >> "$GITHUB_OUTPUT"
+            echo "::notice title=Google Doc Sync Not Configured::Skipping cloud sync because the GOOGLE_SERVICE_ACCOUNT_JSON repository secret is not set. Add a read-only Google Cloud service account key secret (and share the Google Doc with its email) to enable automatic cloud sync, or run 'npm run sync' locally."
+          else
+            echo "configured=true" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Checkout repository
+        if: steps.auth.outputs.configured == 'true'
         uses: actions/checkout@v4
 
       - name: Setup Node.js
+        if: steps.auth.outputs.configured == 'true'
         uses: actions/setup-node@v4
         with:
           node-version: "22"
 
       - name: Sync Google Doc to src/content/cookbook.json
+        if: steps.auth.outputs.configured == 'true'
         env:
           COOKBOOK_GOOGLE_DOC_ID: ${{ vars.COOKBOOK_GOOGLE_DOC_ID || '1x2OII3J_J5KnPe7EtlJWFI-iZiAJ0DU0aCpEKi4NuFk' }}
           GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
         run: node scripts/sync-cookbook.mjs
 
       - name: Check for cookbook changes
+        if: steps.auth.outputs.configured == 'true'
         id: diff
         run: |
           if git diff --quiet src/content/cookbook.json; then
@@ -38,13 +54,13 @@ jobs:
           fi
 
       - name: Verify production build
-        if: steps.diff.outputs.changed == 'true'
+        if: steps.auth.outputs.configured == 'true' && steps.diff.outputs.changed == 'true'
         run: |
           npm ci
           npm run build
 
       - name: Open Pull Request with Google Doc updates
-        if: steps.diff.outputs.changed == 'true'
+        if: steps.auth.outputs.configured == 'true' && steps.diff.outputs.changed == 'true'
         uses: peter-evans/create-pull-request@v7
         with:
           commit-message: "content: sync Batter Together updates from Google Doc"
