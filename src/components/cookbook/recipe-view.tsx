@@ -92,18 +92,26 @@ export function RecipeView({
   const [memories, setMemories] = useState<KitchenMemory[]>([]);
   const [memoryDraft, setMemoryDraft] = useState("");
   const wakeLockRef = useRef<{ release: () => Promise<void> } | null>(null);
+  const timerSeqRef = useRef(0);
 
   const storageKey = `batter-together:memories:${recipe.slug}`;
 
   useEffect(() => {
-    try {
-      const raw = window.localStorage.getItem(storageKey);
-      if (raw) {
-        setMemories(JSON.parse(raw) as KitchenMemory[]);
+    let active = true;
+    Promise.resolve().then(() => {
+      if (!active) return;
+      try {
+        const raw = window.localStorage.getItem(storageKey);
+        if (raw) {
+          setMemories(JSON.parse(raw) as KitchenMemory[]);
+        }
+      } catch {
+        // Ignore storage errors
       }
-    } catch {
-      // Ignore storage errors
-    }
+    });
+    return () => {
+      active = false;
+    };
   }, [storageKey]);
 
   // Screen Wake Lock in Kitchen Mode
@@ -189,7 +197,8 @@ export function RecipeView({
   }, [recipe.ingredients]);
 
   function startTimer(minutes: number, label: string, locked?: boolean) {
-    const id = `${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
+    timerSeqRef.current += 1;
+    const id = `timer-${timerSeqRef.current}`;
     setTimers((prev) => [
       ...prev,
       {

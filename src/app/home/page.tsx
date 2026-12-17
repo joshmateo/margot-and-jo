@@ -1,7 +1,7 @@
 import { Suspense } from "react";
 import Link from "next/link";
 import { connection } from "next/server";
-import { HomeDashboard } from "@/components/home-dashboard";
+import { HomeDashboard } from "@/components/home/home-dashboard";
 import { getHomeProvider } from "@/lib/home";
 
 async function LiveHomeView() {
