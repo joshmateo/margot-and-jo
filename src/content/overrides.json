@@ -1,4 +1,167 @@
 {
-  "_comment": "Optional per-recipe overrides preserved across Google Doc syncs (e.g. custom messLevel, kidLevel, or extra metadata keyed by recipe slug).",
-  "recipes": {}
+  "_comment" : "Digital-only overrides preserved across nightly Google Doc syncs (recipe photos extracted from Christine's final print book PDF + custom metadata).",
+  "dedicationNote" : "Josh: Life with you is sweeter than I ever imagined",
+  "recipes" : {
+    "almost-lady-m-strawberry-cake" : {
+      "photos" : [
+        "\/images\/cookbook\/almost-lady-m-strawberry-cake-1.jpg",
+        "\/images\/cookbook\/almost-lady-m-strawberry-cake-2.jpg",
+        "\/images\/cookbook\/almost-lady-m-strawberry-cake-3.jpg"
+      ]
+    },
+    "bubbees-hanukkah-sugar-cookies" : {
+      "photos" : [
+        "\/images\/cookbook\/bubbees-hanukkah-sugar-cookies.jpg"
+      ]
+    },
+    "bubbees-magic-chocolate-chip-cookies" : {
+      "photos" : [
+        "\/images\/cookbook\/bubbees-magic-chocolate-chip-cookies.jpg"
+      ]
+    },
+    "chai-spice-snickerdoodle-cookies" : {
+      "photos" : [
+        "\/images\/cookbook\/chai-spice-snickerdoodle-cookies.jpg"
+      ]
+    },
+    "challah" : {
+      "photos" : [
+        "\/images\/cookbook\/challah.jpg"
+      ]
+    },
+    "chef-jims-chocolate-muffins" : {
+      "photos" : [
+        "\/images\/cookbook\/chef-jims-chocolate-muffins-1.jpg",
+        "\/images\/cookbook\/chef-jims-chocolate-muffins-2.jpg"
+      ]
+    },
+    "chocolate-hazelnut-macaroon-torte" : {
+      "photos" : [
+        "\/images\/cookbook\/chocolate-hazelnut-macaroon-torte-1.jpg",
+        "\/images\/cookbook\/chocolate-hazelnut-macaroon-torte-2.jpg"
+      ]
+    },
+    "chocolate-raspberry-cake" : {
+      "photos" : [
+        "\/images\/cookbook\/chocolate-raspberry-cake-1.jpg",
+        "\/images\/cookbook\/chocolate-raspberry-cake-2.jpg",
+        "\/images\/cookbook\/chocolate-raspberry-cake-3.jpg"
+      ]
+    },
+    "christmas-tree-beef-wellington" : {
+      "photos" : [
+        "\/images\/cookbook\/christmas-tree-beef-wellington.jpg"
+      ]
+    },
+    "crispy-oven-fries" : {
+      "photos" : [
+        "\/images\/cookbook\/crispy-oven-fries.jpg"
+      ]
+    },
+    "dumplings" : {
+      "photos" : [
+        "\/images\/cookbook\/dumplings.jpg"
+      ]
+    },
+    "hamantaschen" : {
+      "photos" : [
+        "\/images\/cookbook\/hamantaschen.jpg"
+      ]
+    },
+    "homemade-marshmallows" : {
+      "photos" : [
+        "\/images\/cookbook\/homemade-marshmallows-1.jpg",
+        "\/images\/cookbook\/homemade-marshmallows-2.jpg"
+      ]
+    },
+    "joshs-silky-soft-scrambled-eggs" : {
+      "photos" : [
+        "\/images\/cookbook\/joshs-silky-soft-scrambled-eggs.jpg"
+      ]
+    },
+    "lamb-chops-with-chimichurri-sauce" : {
+      "photos" : [
+        "\/images\/cookbook\/lamb-chops-with-chimichurri-sauce.jpg"
+      ]
+    },
+    "lavender-honey-ice-cream" : {
+      "photos" : [
+        "\/images\/cookbook\/lavender-honey-ice-cream-1.jpg",
+        "\/images\/cookbook\/lavender-honey-ice-cream-2.jpg",
+        "\/images\/cookbook\/lavender-honey-ice-cream-3.jpg",
+        "\/images\/cookbook\/lavender-honey-ice-cream-4.jpg"
+      ]
+    },
+    "margots-ritz-carlton-berry-muffins" : {
+      "photos" : [
+        "\/images\/cookbook\/margots-ritz-carlton-berry-muffins-1.jpg",
+        "\/images\/cookbook\/margots-ritz-carlton-berry-muffins-2.jpg",
+        "\/images\/cookbook\/margots-ritz-carlton-berry-muffins-3.jpg"
+      ]
+    },
+    "mexican-hot-chocolate-peppermint-patties" : {
+      "photos" : [
+        "\/images\/cookbook\/mexican-hot-chocolate-peppermint-patties-1.jpg",
+        "\/images\/cookbook\/mexican-hot-chocolate-peppermint-patties-2.jpg"
+      ]
+    },
+    "miso-chicken" : {
+      "photos" : [
+        "\/images\/cookbook\/miso-chicken.jpg"
+      ]
+    },
+    "pavlova" : {
+      "photos" : [
+        "\/images\/cookbook\/pavlova.jpg"
+      ]
+    },
+    "piggy-sweet-bean-buns" : {
+      "photos" : [
+        "\/images\/cookbook\/piggy-sweet-bean-buns.jpg"
+      ]
+    },
+    "sausage-rolls" : {
+      "photos" : [
+        "\/images\/cookbook\/sausage-rolls-1.jpg",
+        "\/images\/cookbook\/sausage-rolls-2.jpg",
+        "\/images\/cookbook\/sausage-rolls-3.jpg"
+      ]
+    },
+    "scallion-pancakes" : {
+      "photos" : [
+        "\/images\/cookbook\/scallion-pancakes-1.jpg",
+        "\/images\/cookbook\/scallion-pancakes-2.jpg",
+        "\/images\/cookbook\/scallion-pancakes-3.jpg",
+        "\/images\/cookbook\/scallion-pancakes-4.jpg"
+      ]
+    },
+    "strawberry-japanese-tea-sammys" : {
+      "photos" : [
+        "\/images\/cookbook\/strawberry-japanese-tea-sammys.jpg"
+      ]
+    },
+    "strawberry-pie-with-a-pretzel-crust" : {
+      "photos" : [
+        "\/images\/cookbook\/strawberry-pie-with-a-pretzel-crust.jpg"
+      ]
+    },
+    "sugar-free-toddler-smash-cake" : {
+      "photos" : [
+        "\/images\/cookbook\/sugar-free-toddler-smash-cake-1.jpg",
+        "\/images\/cookbook\/sugar-free-toddler-smash-cake-2.jpg",
+        "\/images\/cookbook\/sugar-free-toddler-smash-cake-3.jpg",
+        "\/images\/cookbook\/sugar-free-toddler-smash-cake-4.jpg"
+      ]
+    },
+    "swedish-princess-cake" : {
+      "photos" : [
+        "\/images\/cookbook\/swedish-princess-cake.jpg"
+      ]
+    },
+    "victorian-peach-sponge-cake" : {
+      "photos" : [
+        "\/images\/cookbook\/victorian-peach-sponge-cake.jpg"
+      ]
+    }
+  }
 }

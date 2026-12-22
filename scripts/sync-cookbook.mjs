@@ -615,6 +615,7 @@ function applyOverrides(cookbook) {
   const recipeOverrides = overrides.recipes || {};
   return {
     ...cookbook,
+    ...(overrides.dedicationNote ? { dedicationNote: overrides.dedicationNote } : {}),
     recipes: cookbook.recipes.map((recipe) => {
       const patch = recipeOverrides[recipe.slug];
       if (!patch) return recipe;

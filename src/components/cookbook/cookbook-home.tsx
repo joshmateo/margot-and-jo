@@ -495,6 +495,30 @@ export function CookbookHome({ cookbook }: { cookbook: CookbookData }) {
 
           {/* Editorial Spine */}
           <article className="lg:col-span-7">
+            {cookbook.dedicationNote && (
+              <div className="mb-10 grid items-center gap-6 border border-[var(--rule)] bg-[var(--sugar-cloud)] p-5 sm:grid-cols-12">
+                <div className="sm:col-span-4">
+                  <div className="relative aspect-square overflow-hidden border border-[var(--lavender)]/60">
+                    <Image
+                      src="/images/cookbook/dedication.jpg"
+                      alt="Little finger drawing a heart in flour on the kitchen counter"
+                      fill
+                      sizes="180px"
+                      className="object-cover"
+                    />
+                  </div>
+                </div>
+                <div className="sm:col-span-8">
+                  <p className="font-mono text-[10px] tracking-[0.14em] text-[var(--rose-ink)] uppercase">
+                    DEDICATION
+                  </p>
+                  <p className="font-story mt-2 text-2xl italic leading-snug text-[var(--ink)]">
+                    “{cookbook.dedicationNote}”
+                  </p>
+                </div>
+              </div>
+            )}
+
             <p className="font-mono text-[11px] font-medium tracking-[0.14em] text-[var(--rose-ink)] uppercase">
               03 / INTRODUCTION
             </p>
@@ -584,7 +608,18 @@ function RecipeLedgerRow({
         )}
       </div>
 
-      <div className="col-span-10 col-start-3 flex items-center justify-between gap-2 sm:col-span-4 sm:col-start-auto sm:justify-end">
+      <div className="col-span-10 col-start-3 flex items-center justify-between gap-3 sm:col-span-4 sm:col-start-auto sm:justify-end">
+        {recipe.photos && recipe.photos[0] && (
+          <div className="relative hidden h-11 w-11 shrink-0 overflow-hidden border border-[var(--rule)] sm:block">
+            <Image
+              src={recipe.photos[0]}
+              alt={recipe.title}
+              fill
+              sizes="44px"
+              className="object-cover transition duration-300 group-hover:scale-105"
+            />
+          </div>
+        )}
         <div className="text-left sm:text-right">
           <span className="block font-mono text-[10px] tracking-[0.08em] text-[var(--lavender-deep)] uppercase">
             {kidLevelLabel(recipe.funMeta.kidLevel)}

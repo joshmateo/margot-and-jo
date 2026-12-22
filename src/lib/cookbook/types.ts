@@ -60,6 +60,7 @@ export interface Recipe {
   steps: RecipeStep[];
   photoCount: number;
   photoIds: string[];
+  photos?: string[];
 }
 
 export interface Chapter {
@@ -76,6 +77,7 @@ export interface CookbookData {
   title: string;
   subtitle: string;
   dedication: string;
+  dedicationNote?: string;
   introduction: string[];
   acknowledgements: string[];
   chapters: Chapter[];

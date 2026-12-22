@@ -763,21 +763,49 @@ export function RecipeView({
             </section>
           )}
 
-          {recipe.slug === "chocolate-raspberry-cake" && (
-            <figure className="mt-8 border border-[var(--lavender)]/70 bg-[var(--sugar-cloud)] p-2">
-              <div className="relative aspect-[4/3] overflow-hidden">
-                <Image
-                  src="/images/proofs/margot-sprinkles-cake.jpg"
-                  alt="Margot decorating a two-tier chocolate cake with sprinkles"
-                  fill
-                  sizes="(max-width: 1024px) 92vw, 760px"
-                  className="object-cover"
-                />
+          {recipe.photos && recipe.photos.length > 0 && (
+            <section className="mt-8">
+              <div
+                className={`grid gap-3 ${
+                  recipe.photos.length === 1
+                    ? "grid-cols-1"
+                    : "grid-cols-1 sm:grid-cols-2"
+                }`}
+              >
+                {recipe.photos.map((photoSrc, pIdx) => (
+                  <figure
+                    key={photoSrc}
+                    className="border border-[var(--lavender)]/65 bg-[var(--sugar-cloud)] p-2"
+                  >
+                    <div
+                      className={`relative overflow-hidden ${
+                        recipe.photos!.length === 1
+                          ? "aspect-[4/3]"
+                          : "aspect-[4/5]"
+                      }`}
+                    >
+                      <Image
+                        src={photoSrc}
+                        alt={`${recipe.title} — photo ${pIdx + 1}`}
+                        fill
+                        sizes={
+                          recipe.photos!.length === 1
+                            ? "(max-width: 1024px) 92vw, 760px"
+                            : "(max-width: 640px) 92vw, 380px"
+                        }
+                        className="object-cover"
+                      />
+                    </div>
+                    <figcaption className="mt-1.5 flex items-center justify-between font-mono text-[10px] tracking-[0.12em] text-[var(--muted)] uppercase">
+                      <span>
+                        FIG. {String(pIdx + 1).padStart(2, "0")} · {recipe.title}
+                      </span>
+                      <span>PRINT EDITION</span>
+                    </figcaption>
+                  </figure>
+                ))}
               </div>
-              <figcaption className="mt-2 font-mono text-[10px] tracking-[0.12em] text-[var(--muted)] uppercase">
-                FIG. 02 · MARGOT DECORATING HER BIRTHDAY CAKE · PHOTO BY MEGAN JO
-              </figcaption>
-            </figure>
+            </section>
           )}
 
           <WavyDivider className="my-10" />

@@ -201,6 +201,11 @@
       "photoCount": 1,
       "photoIds": [
         "kix.g70ls2n96iof"
+      ],
+      "photos": [
+        "/images/cookbook/margots-ritz-carlton-berry-muffins-1.jpg",
+        "/images/cookbook/margots-ritz-carlton-berry-muffins-2.jpg",
+        "/images/cookbook/margots-ritz-carlton-berry-muffins-3.jpg"
       ]
     },
     {
@@ -388,7 +393,10 @@
         }
       ],
       "photoCount": 0,
-      "photoIds": []
+      "photoIds": [],
+      "photos": [
+        "/images/cookbook/joshs-silky-soft-scrambled-eggs.jpg"
+      ]
     },
     {
       "slug": "chef-jims-chocolate-muffins",
@@ -524,6 +532,10 @@
       "photoCount": 1,
       "photoIds": [
         "kix.p1z0afoh6ytd"
+      ],
+      "photos": [
+        "/images/cookbook/chef-jims-chocolate-muffins-1.jpg",
+        "/images/cookbook/chef-jims-chocolate-muffins-2.jpg"
       ]
     },
     {
@@ -754,6 +766,11 @@
       "photoIds": [
         "kix.g2uomnpxuw0m",
         "kix.e60m4wzcemqy"
+      ],
+      "photos": [
+        "/images/cookbook/chocolate-raspberry-cake-1.jpg",
+        "/images/cookbook/chocolate-raspberry-cake-2.jpg",
+        "/images/cookbook/chocolate-raspberry-cake-3.jpg"
       ]
     },
     {
@@ -1031,6 +1048,9 @@
       "photoIds": [
         "kix.tue3w44sga4r",
         "kix.9m5c8t3dojf4"
+      ],
+      "photos": [
+        "/images/cookbook/swedish-princess-cake.jpg"
       ]
     },
     {
@@ -1127,6 +1147,11 @@
       "photoIds": [
         "kix.gftrarz6a45k",
         "kix.iybsnp4wae0q"
+      ],
+      "photos": [
+        "/images/cookbook/almost-lady-m-strawberry-cake-1.jpg",
+        "/images/cookbook/almost-lady-m-strawberry-cake-2.jpg",
+        "/images/cookbook/almost-lady-m-strawberry-cake-3.jpg"
       ]
     },
     {
@@ -1399,6 +1424,9 @@
       "photoCount": 1,
       "photoIds": [
         "kix.ispxwf5nqb2j"
+      ],
+      "photos": [
+        "/images/cookbook/victorian-peach-sponge-cake.jpg"
       ]
     },
     {
@@ -1573,6 +1601,12 @@
         "kix.6q5s4759s8h1",
         "kix.ooj78jtt8ipm",
         "kix.mxfrm6rdxaz6"
+      ],
+      "photos": [
+        "/images/cookbook/sugar-free-toddler-smash-cake-1.jpg",
+        "/images/cookbook/sugar-free-toddler-smash-cake-2.jpg",
+        "/images/cookbook/sugar-free-toddler-smash-cake-3.jpg",
+        "/images/cookbook/sugar-free-toddler-smash-cake-4.jpg"
       ]
     },
     {
@@ -1741,6 +1775,10 @@
         "kix.uy8pumdzzt73",
         "kix.riyfy3ysxxhi",
         "kix.u4sdemeub9ck"
+      ],
+      "photos": [
+        "/images/cookbook/chocolate-hazelnut-macaroon-torte-1.jpg",
+        "/images/cookbook/chocolate-hazelnut-macaroon-torte-2.jpg"
       ]
     },
     {
@@ -1908,6 +1946,9 @@
       "photoIds": [
         "kix.rrc0f95aagpd",
         "kix.9h5cd3u89mpm"
+      ],
+      "photos": [
+        "/images/cookbook/chai-spice-snickerdoodle-cookies.jpg"
       ]
     },
     {
@@ -2020,6 +2061,10 @@
       "photoCount": 1,
       "photoIds": [
         "kix.3kyung2tpbwl"
+      ],
+      "photos": [
+        "/images/cookbook/homemade-marshmallows-1.jpg",
+        "/images/cookbook/homemade-marshmallows-2.jpg"
       ]
     },
     {
@@ -2123,6 +2168,9 @@
         "kix.dwothrvdpia5",
         "kix.o9kxcn6g03fz",
         "kix.ydey8k3ixwwk"
+      ],
+      "photos": [
+        "/images/cookbook/strawberry-japanese-tea-sammys.jpg"
       ]
     },
     {
@@ -2327,6 +2375,10 @@
       "photoIds": [
         "kix.m54g08otx44h",
         "kix.kuchgz5bhyvp"
+      ],
+      "photos": [
+        "/images/cookbook/mexican-hot-chocolate-peppermint-patties-1.jpg",
+        "/images/cookbook/mexican-hot-chocolate-peppermint-patties-2.jpg"
       ]
     },
     {
@@ -2477,6 +2529,9 @@
       "photoIds": [
         "kix.cy3ndyfloppz",
         "kix.xucmxpl2hi1c"
+      ],
+      "photos": [
+        "/images/cookbook/piggy-sweet-bean-buns.jpg"
       ]
     },
     {
@@ -2583,6 +2638,12 @@
         "kix.4ow7k3wh2jy7",
         "kix.a142brxiw6xy",
         "kix.1ea9bxbxewh5"
+      ],
+      "photos": [
+        "/images/cookbook/scallion-pancakes-1.jpg",
+        "/images/cookbook/scallion-pancakes-2.jpg",
+        "/images/cookbook/scallion-pancakes-3.jpg",
+        "/images/cookbook/scallion-pancakes-4.jpg"
       ]
     },
     {
@@ -2725,6 +2786,9 @@
         "kix.2cc1f5epsbk9",
         "kix.473nq66qiidb",
         "kix.huxgdm70zafn"
+      ],
+      "photos": [
+        "/images/cookbook/dumplings.jpg"
       ]
     },
     {
@@ -2814,6 +2878,9 @@
       "photoCount": 1,
       "photoIds": [
         "kix.cx7g5xeacftn"
+      ],
+      "photos": [
+        "/images/cookbook/miso-chicken.jpg"
       ]
     },
     {
@@ -2977,6 +3044,9 @@
         "kix.g3l0hatvla19",
         "kix.9hscz05jfthp",
         "kix.6gnt467zzk9c"
+      ],
+      "photos": [
+        "/images/cookbook/lamb-chops-with-chimichurri-sauce.jpg"
       ]
     },
     {
@@ -3119,6 +3189,11 @@
       "photoIds": [
         "kix.bzabshk9eh1l",
         "kix.s98daurv0krl"
+      ],
+      "photos": [
+        "/images/cookbook/sausage-rolls-1.jpg",
+        "/images/cookbook/sausage-rolls-2.jpg",
+        "/images/cookbook/sausage-rolls-3.jpg"
       ]
     },
     {
@@ -3272,6 +3347,9 @@
       "photoIds": [
         "kix.s6rz7mbb19wf",
         "kix.7ww3njq6jot2"
+      ],
+      "photos": [
+        "/images/cookbook/christmas-tree-beef-wellington.jpg"
       ]
     },
     {
@@ -3423,7 +3501,10 @@
         }
       ],
       "photoCount": 0,
-      "photoIds": []
+      "photoIds": [],
+      "photos": [
+        "/images/cookbook/crispy-oven-fries.jpg"
+      ]
     },
     {
       "slug": "bubbees-magic-chocolate-chip-cookies",
@@ -3546,7 +3627,10 @@
         }
       ],
       "photoCount": 0,
-      "photoIds": []
+      "photoIds": [],
+      "photos": [
+        "/images/cookbook/bubbees-magic-chocolate-chip-cookies.jpg"
+      ]
     },
     {
       "slug": "latkes",
@@ -3831,6 +3915,9 @@
         "kix.l2ktk3lbel93",
         "kix.8vyv3xukj7dn",
         "kix.44osb4j2m8e"
+      ],
+      "photos": [
+        "/images/cookbook/challah.jpg"
       ]
     },
     {
@@ -3979,7 +4066,10 @@
         }
       ],
       "photoCount": 0,
-      "photoIds": []
+      "photoIds": [],
+      "photos": [
+        "/images/cookbook/hamantaschen.jpg"
+      ]
     },
     {
       "slug": "bubbees-hanukkah-sugar-cookies",
@@ -4085,6 +4175,9 @@
       "photoIds": [
         "kix.w7wwl3qs9yhn",
         "kix.prtqffq18b1i"
+      ],
+      "photos": [
+        "/images/cookbook/bubbees-hanukkah-sugar-cookies.jpg"
       ]
     },
     {
@@ -4182,6 +4275,12 @@
         "kix.qa1m2ebrayyp",
         "kix.tggjg7c2iiop",
         "kix.djdjytwcqkmf"
+      ],
+      "photos": [
+        "/images/cookbook/lavender-honey-ice-cream-1.jpg",
+        "/images/cookbook/lavender-honey-ice-cream-2.jpg",
+        "/images/cookbook/lavender-honey-ice-cream-3.jpg",
+        "/images/cookbook/lavender-honey-ice-cream-4.jpg"
       ]
     },
     {
@@ -4544,6 +4643,9 @@
       "photoIds": [
         "kix.4nrhirdjybpb",
         "kix.klu0lrffj54m"
+      ],
+      "photos": [
+        "/images/cookbook/pavlova.jpg"
       ]
     },
     {
@@ -4741,7 +4843,11 @@
       "photoIds": [
         "kix.ys9u9txeo1vf",
         "kix.5o56224sve4"
+      ],
+      "photos": [
+        "/images/cookbook/strawberry-pie-with-a-pretzel-crust.jpg"
       ]
     }
-  ]
+  ],
+  "dedicationNote": "Josh: Life with you is sweeter than I ever imagined"
 }
