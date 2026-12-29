@@ -2,6 +2,8 @@
 
 This repository powers **Batter Together: From First Whisks to Five Years Old** (an interactive family digital cookbook at `/`) and the optional **Apple Home View** smart-kitchen companion at `/home`.
 
+- **Live Production URL:** https://margotandjo.com
+
 ---
 
 ## 1. Repository Architecture

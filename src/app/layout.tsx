@@ -47,9 +47,21 @@ const notoSerifTC = Noto_Serif_TC({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://margotandjo.com"),
   title: "Batter Together — From First Whisks to Five Years Old",
   description:
     "Christine Chang & Margot Mateo's Swiss-editorial family digital cookbook blending Taiwanese and Jewish culinary roots.",
+  alternates: {
+    canonical: "/",
+  },
+  openGraph: {
+    title: "Batter Together — From First Whisks to Five Years Old",
+    description:
+      "Christine Chang & Margot Mateo's Swiss-editorial family digital cookbook blending Taiwanese and Jewish culinary roots.",
+    url: "https://margotandjo.com/",
+    siteName: "Batter Together — Margot & Jo",
+    type: "website",
+  },
 };
 
 export default function RootLayout({

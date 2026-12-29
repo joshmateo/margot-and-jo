@@ -23,10 +23,22 @@ export async function generateMetadata({
   if (!recipe) {
     return { title: "Recipe Not Found — Batter Together" };
   }
+  const title = `${recipe.title} — Batter Together`;
+  const description =
+    recipe.story[0] || `Chapter ${recipe.chapterNumber}: ${recipe.chapterTitle}`;
+  const url = `/recipes/${recipe.slug}`;
   return {
-    title: `${recipe.title} — Batter Together`,
-    description:
-      recipe.story[0] || `Chapter ${recipe.chapterNumber}: ${recipe.chapterTitle}`,
+    title,
+    description,
+    alternates: {
+      canonical: url,
+    },
+    openGraph: {
+      title,
+      description,
+      url,
+      type: "article",
+    },
   };
 }
 

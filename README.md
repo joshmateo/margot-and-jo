@@ -7,6 +7,7 @@
 </a>
 
 <p align="right">
+  <a href="https://margotandjo.com"><kbd>Live Site ↗</kbd></a>&nbsp;
   <a href="src/content/cookbook.json"><kbd>32 Recipes JSON ↗</kbd></a>&nbsp;
   <a href="src/components/cookbook/recipe-view.tsx"><kbd>Kitchen Mode ↗</kbd></a>&nbsp;
   <a href="src/app/home/page.tsx"><kbd>Apple Home View ↗</kbd></a>&nbsp;
@@ -17,7 +18,7 @@
 
 <sub><samp>01 / OVERVIEW</samp></sub>
 
-Source repository for **Margot &amp; Jo**, home to ***Batter Together: From First Whisks to Five Years Old*** — an interactive family digital cookbook blending Taiwanese heritage (*LaoLao’s Kitchen*) and Jewish traditions (*Cooking with Bubbee*), paired with an optional **Apple Home View** smart-kitchen companion at `/home`.
+Source repository for **Margot &amp; Jo** ([`margotandjo.com`](https://margotandjo.com)), home to ***Batter Together: From First Whisks to Five Years Old*** — an interactive family digital cookbook blending Taiwanese heritage (*LaoLao’s Kitchen*) and Jewish traditions (*Cooking with Bubbee*), paired with an optional **Apple Home View** smart-kitchen companion at `/home`.
 
 Built with **Next.js 16 (App Router)**, **TypeScript**, and **Tailwind CSS v4**, every recipe separates **Story Mode** (editorial family headnotes and handwritten marginalia) from **Kitchen Mode** (hands-free counter ergonomics, wake lock, timers, and Kid Jobs).
 
@@ -156,5 +157,5 @@ Copy `.env.example` to `.env.local` if connecting the `/home` companion view to 
 ---
 
 <p align="right">
-  <sub><samp>EDITION 001 · </samp><em>Secret ingredient: L-O-V-E</em> · <a href="https://github.com/joshmateo/margot-and-jo">Repository</a> · <a href="https://github.com/joshmateo">GitHub Profile</a></sub>
+  <sub><samp>EDITION 001 · </samp><em>Secret ingredient: L-O-V-E</em> · <a href="https://margotandjo.com">margotandjo.com</a> · <a href="https://github.com/joshmateo/margot-and-jo">Repository</a> · <a href="https://github.com/joshmateo">GitHub Profile</a></sub>
 </p>
