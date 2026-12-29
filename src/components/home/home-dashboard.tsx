@@ -9,9 +9,13 @@ import type {
 
 interface HomeDashboardProps {
   initialSnapshot: HomeSnapshot;
+  staticMode?: boolean;
 }
 
-export function HomeDashboard({ initialSnapshot }: HomeDashboardProps) {
+export function HomeDashboard({
+  initialSnapshot,
+  staticMode = false,
+}: HomeDashboardProps) {
   const [snapshot, setSnapshot] = useState<HomeSnapshot>(initialSnapshot);
   const [selectedRoomId, setSelectedRoomId] = useState<string>("all");
   const [pendingIds, setPendingIds] = useState<Record<string, boolean>>({});
@@ -35,16 +39,27 @@ export function HomeDashboard({ initialSnapshot }: HomeDashboardProps) {
     accessory: Accessory,
     patch: AccessoryUpdatePayload,
   ) {
-    setPendingIds((prev) => ({ ...prev, [accessory.id]: true }));
+    const resolvedPatch: AccessoryUpdatePayload =
+      accessory.category === "light" &&
+      typeof patch.brightness === "number" &&
+      patch.on === undefined
+        ? { ...patch, on: patch.brightness > 0 }
+        : patch;
+
     setSnapshot((prev) => ({
       ...prev,
       accessories: prev.accessories.map((item) =>
         item.id === accessory.id
-          ? { ...item, state: { ...item.state, ...patch } }
+          ? { ...item, state: { ...item.state, ...resolvedPatch } }
           : item,
       ),
     }));
 
+    if (staticMode) {
+      return;
+    }
+
+    setPendingIds((prev) => ({ ...prev, [accessory.id]: true }));
     try {
       const res = await fetch(
         `/api/home/accessories/${encodeURIComponent(accessory.id)}`,
@@ -69,6 +84,24 @@ export function HomeDashboard({ initialSnapshot }: HomeDashboardProps) {
   }
 
   async function triggerScene(sceneId: string) {
+    if (staticMode) {
+      setSnapshot((prev) => {
+        const scene = prev.scenes.find((item) => item.id === sceneId);
+        if (!scene) return prev;
+        const patchById = new Map(
+          scene.actions.map((action) => [action.accessoryId, action.state]),
+        );
+        return {
+          ...prev,
+          accessories: prev.accessories.map((item) => {
+            const patch = patchById.get(item.id);
+            return patch ? { ...item, state: { ...item.state, ...patch } } : item;
+          }),
+        };
+      });
+      return;
+    }
+
     setPendingIds((prev) => ({ ...prev, [sceneId]: true }));
     try {
       const res = await fetch(

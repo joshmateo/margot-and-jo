@@ -131,6 +131,17 @@ function getStore(): MockStore {
   return globalForHome.__margotJoHomeStore;
 }
 
+export function getStaticMockSnapshot(): HomeSnapshot {
+  return {
+    homeName: "Margot & Jo",
+    provider: "mock",
+    updatedAt: "2026-01-01T00:00:00.000Z",
+    rooms: INITIAL_ROOMS,
+    accessories: structuredClone(INITIAL_ACCESSORIES),
+    scenes: INITIAL_SCENES,
+  };
+}
+
 export class MockHomeProvider implements HomeBridgeProvider {
   readonly kind = "mock" as const;
 

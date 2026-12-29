@@ -3,6 +3,9 @@ import Link from "next/link";
 import { connection } from "next/server";
 import { HomeDashboard } from "@/components/home/home-dashboard";
 import { getHomeProvider } from "@/lib/home";
+import { getStaticMockSnapshot } from "@/lib/home/providers/mock";
+
+const isStaticExport = process.env.NEXT_PUBLIC_STATIC_EXPORT === "true";
 
 async function LiveHomeView() {
   await connection();
@@ -23,15 +26,19 @@ export default function SmartHomePage() {
           </Link>
         </div>
       </div>
-      <Suspense
-        fallback={
-          <main className="min-h-screen bg-stone-950 p-10 text-stone-400">
-            Loading Home View…
-          </main>
-        }
-      >
-        <LiveHomeView />
-      </Suspense>
+      {isStaticExport ? (
+        <HomeDashboard initialSnapshot={getStaticMockSnapshot()} staticMode />
+      ) : (
+        <Suspense
+          fallback={
+            <main className="min-h-screen bg-stone-950 p-10 text-stone-400">
+              Loading Home View…
+            </main>
+          }
+        >
+          <LiveHomeView />
+        </Suspense>
+      )}
     </div>
   );
 }

@@ -14,9 +14,11 @@ This repository powers **Batter Together: From First Whisks to Five Years Old** 
   masthead-light.svg         # Adaptive README masthead (Warm Flour)
   workflows/
     ci.yml                   # Lint + production build on every push & PR
+    deploy-pages.yml         # Static export build & GitHub Pages deployment
     sync-cookbook.yml        # Nightly Google Doc -> cookbook.json PR sync
   dependabot.yml             # Weekly npm & GitHub Actions updates
 scripts/
+  build-pages.mjs            # Static export helper for GitHub Pages (./out)
   sync-cookbook.mjs          # Zero-dependency Google Doc -> JSON compiler
 src/
   app/
