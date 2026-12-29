@@ -2,7 +2,8 @@
 
 /**
  * Builds the static GitHub Pages bundle into ./out while preserving server-only
- * API routes (src/app/api/**) for local development (`npm run dev`).
+ * API routes (src/app/api/**) and Cache Components compatibility for local dev
+ * and `npm run build`.
  */
 
 import { spawnSync } from "node:child_process";
@@ -12,21 +13,27 @@ import path from "node:path";
 const rootDir = process.cwd();
 const apiDir = path.join(rootDir, "src", "app", "api");
 const stashDir = path.join(rootDir, ".pages-api-stash");
+const manifestPath = path.join(rootDir, "src", "app", "manifest.ts");
 const nextTypesDir = path.join(rootDir, ".next", "types");
 const outDir = path.join(rootDir, "out");
 
-let stashed = false;
+let stashedApi = false;
+let originalManifest = null;
 
-function restoreApiDir() {
-  if (stashed && fs.existsSync(stashDir) && !fs.existsSync(apiDir)) {
+function restoreWorkspace() {
+  if (originalManifest !== null) {
+    fs.writeFileSync(manifestPath, originalManifest);
+    originalManifest = null;
+  }
+  if (stashedApi && fs.existsSync(stashDir) && !fs.existsSync(apiDir)) {
     fs.renameSync(stashDir, apiDir);
-    stashed = false;
+    stashedApi = false;
   }
 }
 
 for (const signal of ["SIGINT", "SIGTERM"]) {
   process.on(signal, () => {
-    restoreApiDir();
+    restoreWorkspace();
     process.exit(130);
   });
 }
@@ -40,7 +47,18 @@ try {
 
   if (fs.existsSync(apiDir)) {
     fs.renameSync(apiDir, stashDir);
-    stashed = true;
+    stashedApi = true;
+  }
+
+  if (fs.existsSync(manifestPath)) {
+    const content = fs.readFileSync(manifestPath, "utf8");
+    if (!content.includes('export const dynamic = "force-static"')) {
+      originalManifest = content;
+      fs.writeFileSync(
+        manifestPath,
+        `export const dynamic = "force-static";\n${content}`,
+      );
+    }
   }
 
   if (fs.existsSync(nextTypesDir)) {
@@ -64,5 +82,5 @@ try {
   fs.writeFileSync(path.join(outDir, ".nojekyll"), "");
   console.log("Static GitHub Pages export ready in ./out");
 } finally {
-  restoreApiDir();
+  restoreWorkspace();
 }
